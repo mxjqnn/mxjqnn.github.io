@@ -52,13 +52,17 @@ if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.suppo
    background added. The card shows the top square of each file; the notch keeps the size it has on the team's cards. */
 .pgrid.cols-4 .person-pic { aspect-ratio: 1; clip-path: polygon(0 0, 80% 0, 80% 12.4%, 100% 12.4%, 100% 100%, 0 100%); }
 .pgrid.cols-4 .person-pic img { object-position: 50% 0; transform-origin: 50% 30%; }
-/* Their pop-up (the page's footer code adds .sq to the pop-up when one of these cards opens it): the photo is never
-   enlarged past a 0.64 frame, so a long bio on a tall screen leaves the panel showing under it instead of zooming in on
-   the face; on phones the photo band is taller and starts from the top of the file, so the whole head is in it. */
-.modal.sq .modal-photo img { bottom: auto; height: auto; max-height: 100%; aspect-ratio: .64; object-position: 50% 0; }
+/* Pop-up height, all three groups: the panel is never taller than the photo column at a 0.64 frame (about 625 px on a
+   1440 px screen), so a long bio scrolls inside the panel and the photo always fills its column, with no gap under it and
+   no zooming in on the face. Short bios are unaffected. */
+@media (min-width: 768px) {
+  .modal .modal-panel { max-height: min(calc(100vh - 80px), max(38.9vw, calc(min(66.7vw, 1280px) * .417 / .64))); }
+}
+/* Fellows' and advisors' pop-up on phones (the page's footer code adds .sq to the pop-up when one of their cards opens
+   it): the photo band is taller and starts from the top of the file, so the whole head is in it. */
 @media (max-width: 767px) {
   .modal.sq .modal-photo { height: 86vw; }
-  .modal.sq .modal-photo img { aspect-ratio: auto; height: 100%; }
+  .modal.sq .modal-photo img { object-position: 50% 0; }
 }
 </style>
 </head>

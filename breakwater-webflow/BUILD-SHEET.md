@@ -754,6 +754,15 @@ Three corrections from Max's review on a phone, all in the new third styles embe
 
 The 48 px in the last two was room for a caption under the photo on phones. The captions have been empty since 4 November; if one comes back on either photo, it will need that room again (add 48 px to the same rule). On Home the script still measures the old overlap and sets `--ov` on the headline; nothing reads it now.
 
+## Headline highlights no longer cover letter tails (30 November 2026)
+
+A highlight's yellow fill is taller than its line of type, and the lines of a headline painted in reading order, so each fill covered the tails of the letters on the line above it: the g of "the big" over "questions" and of "Turning" over "insight" on Our Work (about 0.13 of the type size, 7 px on a phone and up to 15 px on desktop), and the p of "shop" over "built to act" on Home (about 0.09).
+
+Now every `.line` paints above the lines after it (`position: relative` and a `z-index` that counts down from the first line), so the tails sit on top of the fill below. A fill never reaches the letters on the line under it (measured clearance 0.05 to 0.16 of the type size on every headline), so nothing is covered the other way. All screen sizes; in the third styles embed with the phone fixes above.
+
+- On the dark "policy shop" headline the tail of the p is light type over the yellow fill, so it reads faintly. It was hidden before.
+- Headlines with more than six lines would need the count extending (`.line:nth-child(7)` and so on); none has more than five today.
+
 ## Where to change things later
 
 Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting the file contents between the `<style>` or `<script>` tags.

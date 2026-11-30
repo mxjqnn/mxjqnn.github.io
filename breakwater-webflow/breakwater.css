@@ -1333,3 +1333,14 @@ html:not(.bw-js) .mlink::after { content: none; }
   /* Our People hero: 10vw under the first photo, the same as under the paragraph that follows it (48px of caption room removed here too). */
   .wwa-hero .slot.slot-studio { margin-bottom: 10vw; }
 }
+/* Headline lines: each line paints above the lines after it. A highlight's fill is taller than its line, and lines used
+   to paint in reading order, so the fill covered the tails of the letters on the line above (the g of "the big" over
+   "questions", of "Turning" over "insight", the p of "shop" over "built to act"). A fill never reaches the letters on
+   the line below it, so nothing is covered the other way. All screen sizes. */
+.line { position: relative; }
+.line:nth-child(1) { z-index: 6; }
+.line:nth-child(2) { z-index: 5; }
+.line:nth-child(3) { z-index: 4; }
+.line:nth-child(4) { z-index: 3; }
+.line:nth-child(5) { z-index: 2; }
+.line:nth-child(6) { z-index: 1; }

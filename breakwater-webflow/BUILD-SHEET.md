@@ -51,7 +51,7 @@ Colours and key sizes are Webflow Variables in the **Breakwater** collection. Ch
 | File | Use |
 | --- | --- |
 | `webflow-1-head.html` | Paste into Site settings > Custom code > Head code |
-| `webflow-2-styles-embed.html` | Paste into a Code Embed element at the top of the page |
+| `webflow-2-styles-embed.html` | Paste into Code Embed elements at the top of the page (three, in the order the file gives) |
 | `webflow-2b-tokens-embed.html` | Paste into a second Code Embed directly after the styles embed |
 | `webflow-3-footer.html` | Paste into Site settings > Custom code > Footer code |
 | `breakwater.css`, `breakwater.js` | Readable source of snippets 2 and 3. Edit these, not the snippets |
@@ -60,7 +60,7 @@ Colours and key sizes are Webflow Variables in the **Breakwater** collection. Ch
 | `reference.html` | Working reference built the Webflow way |
 | `assets/` | Photos, both logos and the font to upload |
 
-The stylesheet is now about 52,000 characters, over Webflow's 50,000-character limit for one Code Embed, so the `Breakwater styles` component holds it in two embeds back to back (`tools/styles-a.min.css` and `tools/styles-b.min.css`, written by `tools/minify.py`, split at the `.wwa-hero` rule so a change in one half leaves the other untouched), followed by the tokens embed. The script is about 28,000 characters. If Webflow rejects the styles embed for length, split it across two embeds at any `}`.
+The stylesheet is now about 52,000 characters, over Webflow's 50,000-character limit for one Code Embed, so the `Breakwater styles` component holds it in two embeds back to back (`tools/styles-a.min.css` and `tools/styles-b.min.css`, written by `tools/minify.py`, split at the `.wwa-hero` rule so a change in one half leaves the other untouched), then a small third embed for later fixes (`tools/styles-c.min.css`, the "Later fixes" section at the end of `breakwater.css`, added 30 November), followed by the tokens embed. Small CSS corrections go in that third embed, so the two big ones never need pasting again for a small change. The script is about 28,000 characters. If Webflow rejects the styles embed for length, split it across two embeds at any `}`.
 
 ## Set-up, in order
 
@@ -741,6 +741,18 @@ Built from Max's design: a light section with "Sorry, / that page / doesn't / ex
 - **Working page.** Webflow's connector cannot see or create utility pages, and the site has no 404 page of its own yet (a missing URL shows Webflow's built-in page). So the design was assembled on an ordinary page, **Page not found** (`/page-not-found`, noindex in its head code), and checked there on staging: at 1453 px wide it matches the mock-up to the pixel (section 670 px tall, copy at 747 px from the left). On phones the copy stacks under the headline.
 - **Finished 27 November.** Max placed the five components on the 404 utility page (Pages > Utility pages > 404: Breakwater styles, Site header, Not found, Wave CTA, Footer; title "Page not found") and deleted the working page. Missing URLs on staging now return status 404 with this page, and the working page is gone from the sitemap. The component's root was then given the `main` tag, so the 404 page has a main landmark like the others.
 - Reference: `404.html`.
+
+## Phone spacing fixes (30 November 2026)
+
+Three corrections from Max's review on a phone, all in the new third styles embed (`Breakwater styles` component; source: the "Later fixes" section at the end of `breakwater.css`). They apply at 767 px and below; desktop is untouched.
+
+| Where | Before | Now |
+| --- | --- | --- |
+| Home, "There is no plan for what's ahead" | The headline was pulled up over the photo's lower edge (first line's baseline on the photo's bottom edge) | The headline sits under the photo with a 12vw gap, the gap every other photo on the page has |
+| Home, under the "policy shop" photo | 12vw + 48 px before "Independent of industry..." | 12vw |
+| Our People, under the hero photo | 8vw + 48 px before "Our team is built for this moment..." | 10vw, the same as under that paragraph |
+
+The 48 px in the last two was room for a caption under the photo on phones. The captions have been empty since 4 November; if one comes back on either photo, it will need that room again (add 48 px to the same rule). On Home the script still measures the old overlap and sets `--ov` on the headline; nothing reads it now.
 
 ## Where to change things later
 

@@ -1319,3 +1319,17 @@ html:not(.bw-js) .mlink::after { content: none; }
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; }
 }
+
+/* ---------- Later fixes: the third Code Embed in Webflow ("Breakwater styles", after the two halves above and before
+   the tokens embed) ----------
+   Small corrections go here, so the two big embeds never need pasting again for a small change. Each rule is one notch
+   more specific than the rule it corrects, so it wins wherever the embed sits. tools/minify.py writes this section to
+   tools/styles-c.min.css. */
+@media (max-width: 767px) {
+  /* Home, "There is no plan for what's ahead": on phones the headline sits under the photo, with the 12vw gap photos get everywhere else on the page. It used to be pulled up over the photo's lower edge (the script still sets --ov; nothing reads it now). */
+  .why .big { margin-top: 12vw; }
+  /* Home, "We are a policy shop": 12vw under the photo, like the others. The extra 48px was room for a caption under the photo, and the captions are empty. */
+  .who .slot.slot-team { margin-bottom: 12vw; }
+  /* Our People hero: 10vw under the first photo, the same as under the paragraph that follows it (48px of caption room removed here too). */
+  .wwa-hero .slot.slot-studio { margin-bottom: 10vw; }
+}

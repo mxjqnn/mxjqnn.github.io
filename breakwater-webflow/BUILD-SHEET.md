@@ -763,6 +763,10 @@ Now every `.line` paints above the lines after it (`position: relative` and a `z
 - On the dark "policy shop" headline the tail of the p is light type over the yellow fill, so it reads faintly. It was hidden before.
 - Headlines with more than six lines would need the count extending (`.line:nth-child(7)` and so on); none has more than five today.
 
+## Our Insights search field on phones (30 November 2026)
+
+At 767 px and below, where the search drops to its own full-width row and the posts go to one column, the search field (`.jsearch-input`) takes the look of the contact form's fields (`.cfield`): 56 px tall, 18 px side padding, the `#E7E1DB` fill, a 1 px dark underline, 16 px type and the darker placeholder; in use the fill goes to beige and the underline to yellow. From 768 px up it keeps the plain underlined field in the filter row. In the third styles embed. If the contact fields' look changes, change this rule with them.
+
 ## Where to change things later
 
 Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting the file contents between the `<style>` or `<script>` tags.

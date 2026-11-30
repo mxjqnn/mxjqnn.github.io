@@ -46,6 +46,21 @@ if(document.referrer.indexOf(location.origin+'/')===0){document.documentElement.
 addEventListener('pagereveal',function(e){document.documentElement.classList.toggle('vt',!!e.viewTransition)});
 if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){var s=document.createElement('script');s.type='speculationrules';s.textContent='{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}';document.head.appendChild(s)}
 </script>
+<!-- Our People page head code in Webflow (Page settings > Custom code > Inside <head> tag) -->
+<style>
+/* Fellows' and advisors' cards (the four-column grids) show a square photo, so the supplied headshots fit whole with no
+   background added. The card shows the top square of each file; the notch keeps the size it has on the team's cards. */
+.pgrid.cols-4 .person-pic { aspect-ratio: 1; clip-path: polygon(0 0, 80% 0, 80% 12.4%, 100% 12.4%, 100% 100%, 0 100%); }
+.pgrid.cols-4 .person-pic img { object-position: 50% 0; transform-origin: 50% 30%; }
+/* Their pop-up (the page's footer code adds .sq to the pop-up when one of these cards opens it): the photo is never
+   enlarged past a 0.64 frame, so a long bio on a tall screen leaves the panel showing under it instead of zooming in on
+   the face; on phones the photo band is taller and starts from the top of the file, so the whole head is in it. */
+.modal.sq .modal-photo img { bottom: auto; height: auto; max-height: 100%; aspect-ratio: .64; object-position: 50% 0; }
+@media (max-width: 767px) {
+  .modal.sq .modal-photo { height: 86vw; }
+  .modal.sq .modal-photo img { aspect-ratio: auto; height: 100%; }
+}
+</style>
 </head>
 <body>
 
@@ -679,5 +694,20 @@ if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.suppo
 
 <div id="bw-foot" hidden></div>
 <script src="breakwater.js"></script>
+<!-- Our People page footer code in Webflow (Page settings > Custom code > Before </body> tag) -->
+<script>
+/* Marks the pop-up with .sq while it shows a fellow or an advisor (a card in a four-column grid), for the styles in this
+   page's head code. The card is found by the name the pop-up is showing. */
+(function () {
+  var modal = document.querySelector('.modal'); if (!modal || !window.MutationObserver) return;
+  function mark() {
+    if (!modal.classList.contains('open')) return;
+    var n = (modal.querySelector('.modal-name') || {}).textContent || '', sq = false;
+    [].forEach.call(document.querySelectorAll('.pgrid.cols-4 .person-name'), function (e) { if (e.textContent.trim() === n.trim()) sq = true; });
+    modal.classList.toggle('sq', sq);
+  }
+  new MutationObserver(mark).observe(modal, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
 </body>
 </html>

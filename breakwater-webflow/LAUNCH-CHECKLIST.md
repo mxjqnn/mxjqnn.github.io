@@ -128,7 +128,7 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
   | SEO | 66 | 66 | 66 | 66 |
 
   *The SEO score is only "page is blocked from indexing" (robots.txt while the password is on) and will clear at launch. The spread between runs is the staging server's time to first byte, which swung from 0.5 s to 2.9 s between runs (Our People desktop's 62 is a 2.9 s wait); the live domain, without the password gate, should be steadier. Home mobile is held back by the hero intro, which stays. The post page's 96 is the YouTube embed's third-party cookies. What is left is the people portraits, which Lighthouse counts as oversized on a 1x screen but which a retina phone needs at 1080 px.*
-- [x] Total page weight on Our People with the fellows' and advisors' photos in (26 November): about 1.45 MB, of which 1.2 MB is images (the hero plus 22 portraits; three people still have no photo). *Portraits below the fold load lazily, so a visitor who does not scroll downloads far less.*
+- [x] Total page weight on Our People with the fellows' and advisors' photos in (26 November): about 1.45 MB, of which 1.2 MB is images (the hero plus 22 portraits; three people still have no photo). *Portraits below the fold load lazily, so a visitor who does not scroll downloads far less. On 30 November the fellows' and advisors' photos were re-cut with no background added and are taller files, 1.3 MB for the seventeen against 0.8 MB, so the page is about 0.5 MB heavier; Lighthouse not re-run since.*
 
 ## 6. Forms, integrations and tracking (B decides, D sets)
 
@@ -150,7 +150,7 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 ## 8. Webflow housekeeping (D)
 
 - [x] Authors collection and its template deleted (27 November); the Field notes option was deleted on 4 November and the draft Terms and Company pages are gone.
-- [ ] Remove unused classes (Style manager > Clean up) and unused assets (the old studio hero, the first person placeholder, the placeholder home photos).
+- [ ] Remove unused classes (Style manager > Clean up) and unused assets (the old studio hero, the first person placeholder, the placeholder home photos, and the seventeen fellow and advisor portraits with extended backgrounds, `person-<slug>.webp`, replaced on 30 November by the `-v2` files).
 - [ ] Check the Navigator on every page for stray empty elements or hidden test blocks.
 - [ ] Components: Styles, Header, Footer, Wave CTA and Newsletter are single components; no page has a detached copy.
 - [x] CMS: field help text filled in; Photo on People is optional (grey placeholder when empty); no empty required values on published items.

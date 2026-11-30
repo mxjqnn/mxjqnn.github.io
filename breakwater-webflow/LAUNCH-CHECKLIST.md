@@ -150,7 +150,7 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 ## 8. Webflow housekeeping (D)
 
 - [x] Authors collection and its template deleted (27 November); the Field notes option was deleted on 4 November and the draft Terms and Company pages are gone.
-- [ ] Remove unused classes (Style manager > Clean up) and unused assets (the old studio hero, the first person placeholder, the placeholder home photos, and the seventeen fellow and advisor portraits with extended backgrounds, `person-<slug>.webp`, replaced on 30 November by the `-v2` files).
+- [ ] Remove unused classes (Style manager > Clean up) and unused assets (the old studio hero, the first person placeholder, the placeholder home photos). *The seventeen fellow and advisor portraits with extended backgrounds (`person-<slug>.webp`) were deleted on 30 November, after the `-v2` files replaced them.*
 - [ ] Check the Navigator on every page for stray empty elements or hidden test blocks.
 - [ ] Components: Styles, Header, Footer, Wave CTA and Newsletter are single components; no page has a detached copy.
 - [x] CMS: field help text filled in; Photo on People is optional (grey placeholder when empty); no empty required values on published items.

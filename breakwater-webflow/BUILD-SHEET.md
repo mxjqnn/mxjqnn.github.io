@@ -877,6 +877,10 @@ Four items from section 8 of the launch checklist.
 
 **Checked on staging after publishing.** All eleven URLs and the sitemap return 200; the class list of every page is identical to before; no page or stylesheet refers to a deleted file; every image loads.
 
+## Launch essay: portrait strip at 2400 px (2 December 2026)
+
+The draft post "Launch Essay" held a 1600 x 483 strip of five portraits. Post images fill the 54vw text column and Webflow serves body images at their upload size, so 1600 px was just enough on a 1440 px retina laptop and soft on anything larger. It is replaced by `launch-essay-portraits-2400.webp` (2400 x 725, 200 KB): the same layout at 1.5x, five panels with 8 px gutters in the post background (`#EEEDEC`), cut from photos 0793, 2100, 1969, 1474 and 0319 of the Buffalo shoot, left to right. `tools/essay-strip.py` makes it; each photo's crop (centre, top, height) is set at the top of the script. The file is in the site's assets and in the draft's body; the post is still a draft, with its placeholder text and excerpt. On phones the strip is about 106 px tall, which a larger file does not change.
+
 ## Where to change things later
 
 Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting the file contents between the `<style>` or `<script>` tags.

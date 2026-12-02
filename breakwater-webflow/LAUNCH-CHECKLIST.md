@@ -1,6 +1,6 @@
 # Breakwater: launch checklist
 
-Written 19 October 2026 from a pass over staging (behind the site password) with Lighthouse 12 and a page-by-page crawl. Re-checked on 4 November 2026 against staging, the Webflow page settings and the build sheet: ticked items are done, and each open item says what is still missing. Tick things off here as they are done.
+Written 19 October 2026 from a pass over staging (behind the site password) with Lighthouse 12 and a page-by-page crawl. Re-checked on 4 November 2026 against staging, the Webflow page settings and the build sheet, and kept up to date since (last on 2 December 2026): ticked items are done, and each open item says what is still missing. Tick things off here as they are done.
 
 ## Speed checks while the password is on
 
@@ -31,8 +31,8 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 ## 1. Content and copy (B, with D for entry)
 
 - [x] Placeholder copy replaced. *The 4 November crawl finds no "placeholder" text on any page; the final copy went in on 2 and 3 November.*
-- [ ] People collection complete. *The core team is real (eight people, Eilis Klein without a photo yet). The confirmed fellows (10) and advisors (8) went in on 26 November from Breakwater's bios sheet; Bharat Chandar's and Mike Kubzansky's photos followed on 27 November. Becky Lee and Marie Revers (team) and Kyla Scanlon (fellow) were added on 2 December without photos, Kyla also without a bio. Still open: photos for Rachel Lipson, Eilis Klein, Becky Lee, Marie Revers and Kyla Scanlon, Kyla's bio, the people marked TBC in the sheet (Stephanie Bell and seven advisors) plus Sayash Kapoor, and social links for fellows and advisors (none supplied). The core team's social links went in on 6 November.*
-- [x] Posts: launch set in place. *Six posts: three Ideas pieces by Molly Kinder, three Press & media items (New York Times, CNN, Platformer). "Our policy agenda" is deleted, so nothing is Featured on Insights or pinned to Our Work; both slots hide themselves until a post is marked.*
+- [ ] People collection complete. *The core team is ten people, the fellows eleven (five of them senior fellows) and the advisors eight. The confirmed fellows and advisors went in on 26 November from Breakwater's bios sheet; Bharat Chandar's and Mike Kubzansky's photos followed on 27 November. Becky Lee and Marie Revers (team) and Kyla Scanlon (fellow) were added on 2 December without photos, Kyla also without a bio. Still open: photos for Rachel Lipson, Eilis Klein, Becky Lee, Marie Revers and Kyla Scanlon, Kyla's bio, the people marked TBC in the sheet (Stephanie Bell and seven advisors) plus Sayash Kapoor, and social links for fellows and advisors (none supplied). The core team's social links went in on 6 November.*
+- [x] Posts: launch set in place. *Six posts: three Ideas pieces by Molly Kinder, three Press & Media items (New York Times, CNN, Platformer). "Our policy agenda" is deleted, so nothing is Featured on Insights or pinned to Our Work; both slots hide themselves until a post is marked.*
 - [x] Featured and pinned posts: none at launch (decided 4 November). *Both slots stay hidden until a post is marked Featured or Pin to What we do.*
 - [x] Big Questions: four since 2 December (a new third question and reworded answers from Breakwater); questions 1, 2 and 4 are pinned to Home.
 - [x] Hidden FAQ blocks on Our People and Join Us: stay hidden (decided 15 October).
@@ -46,13 +46,13 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 ## 2. Design QA (D)
 
 - [ ] Compare every page against the design files at 1440 px; check spacing, type sizes, colours, line breaks in headlines. *Headlines were reworded and restaggered on 2 and 3 November; worth one more pass.*
-- [ ] Breakpoints: 1920, 1440, 1280, 1024, 768, 390 and 360 px widths, plus a short 1280 x 650 window; nothing overflows horizontally, nothing is cut off.
+- [ ] Breakpoints: 1920, 1440, 1280, 1024, 768, 390 and 360 px widths, plus a short 1280 x 650 window; nothing overflows horizontally, nothing is cut off. *Fixed on 2 December in narrow desktop windows: the Home "Expertise from every angle" paragraph, the approach slide titles on Our Work, and the Our People hero paragraphs (768 to 923 px). A full pass at every width is still to do.*
 - [ ] Phone details: 100svh hero with browser chrome open and closed, drawer menu, tap targets at least 44 px, the sticky nav over light and dark sections.
 - [ ] Hover, focus and active states on every link, card, tile and button; the yellow wipes do not leave hairlines.
 - [ ] Motion: every intro and scroll reveal plays once, nothing replays on resize, nothing is stuck invisible when a section is scrolled past quickly.
 - [ ] Reduced motion: System settings > Accessibility > Reduce motion, then every page is readable with the motion off.
 - [ ] Page transitions: crossfade with the nav held still in Chrome, Edge and Safari; plain loads in Firefox; back and forward buttons restore pages cleanly; arriving from a tile glides to the right group.
-- [ ] Images: nothing stretched, correct crops and focal points on phones, no missing images on CMS items. *A person with no photo now shows the grey placeholder.*
+- [ ] Images: nothing stretched, correct crops and focal points on phones, no missing images on CMS items. *A person with no photo now shows the grey placeholder. On 2 December the Home hero on phones was matched to Max's mock-ups (crop and headline position per photo), the figure in the Home policy-shop photo was raised, and the Our People hero photo was moved clear of the headline.*
 - [x] 404 page (27 November): the **Not found** component plus the header, Wave CTA and footer, placed on the 404 utility page in the Designer. *Checked on staging: missing URLs at the top level and under /posts, /people and /work all return status 404 with the new page; the working page is deleted and is not in the sitemap. The password page is still unstyled.*
 - [x] Favicon and webclip: both uploaded in Site settings on 4 November (`favicon-dark.png`); staging serves them as the tab icon and the Apple touch icon.
 - [ ] Browser matrix: Safari (macOS, iOS), Chrome (macOS, Windows, Android), Firefox, Edge; iPad both orientations.
@@ -88,7 +88,7 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 
 - [x] Hero intro versus LCP: keep the 1.55 s hold before the hero words as designed (decided 4 November).
 - [x] Responsive images (4 November). *Every static photo, the heroes included, already serves Webflow's responsive variants (a 500 to 2600 px srcset with sizes), so a 1440 px screen gets the 1080 or 1600 px file. CMS-bound images get no variants from Webflow (the Big Question home photos, the people portraits and the press featured images are served at their upload size), so the three Big Question home photos were re-saved at 1000 px for their 350 to 480 px tiles. The portraits stay at 1080 px, which is what a retina phone needs for a 430 px card; Lighthouse on a 1x desktop counts that as waste. Images added to the CMS later should be uploaded at about twice their display width.*
-- [x] Lazy loading below the fold: 8 of 10 images on Our Work, 29 of 31 on Our People, 9 of 11 on Home.
+- [x] Lazy loading below the fold (counted again 2 December, photos only): 5 of 8 on Home (the three hero slides are eager), 6 of 7 on Our Work, 32 of 33 on Our People.
 - [x] Eager loading on the hero photos: the first home hero slide and the Our Work, Our People and Join Us heroes load eagerly (set in the Designer, 4 November); everything else stays lazy.
 - [x] Home and Our People photos replaced on 26 November (Buffalo and DC shoot; sharper People hero). *Responsive images regenerated in the Designer and all three home hero slides set to Eager the same day: the hero, policy-shop and People hero images now carry a 500 to 2600 px srcset (3200 for the People hero), so a phone gets the 800 px hero files (52 to 58 KB each) and a 1350 px desktop the 1600 px ones (136 to 209 KB). Lighthouse re-run after that:*
 

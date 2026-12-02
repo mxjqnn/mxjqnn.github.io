@@ -96,9 +96,9 @@ if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.suppo
   <div class="hero-mark"><div class="mark-shape"></div></div>
   <div class="fig"></div>
   <div class="hero-img">
-    <img src="assets/home/hero-welder-1474.webp" alt="" data-x="-3.04,-0.83,-10.03" data-x1="2.76" data-pos="40% 13.3%" data-pos-m="28% 50%" data-zoom-m="1.08">
-    <img src="assets/home/hero-buffalo-0151.webp" alt="" data-x="-8.24,-11.66,-6.14" data-x1="-5.58" data-pos="67% 93%" data-pos-m="73% 50%" data-zoom-m="1.4 top">
-    <img src="assets/home/hero-ceramicist-0839.webp" alt="" data-x="-6.84,-8.05,-4.33" data-x1="1.38" data-pos="36% 44.9%" data-pos-m="23% 50%" data-zoom-m="1.15">
+    <img src="assets/home/hero-welder-1474.webp" alt="" data-x="-3.04,-0.83,-10.03" data-x1="2.76" data-pos="40% 13.3%" data-pos-m="13% 50%" data-zoom-m="1" data-xm="37.74,35.07,40.78,55.95">
+    <img src="assets/home/hero-buffalo-0151.webp" alt="" data-x="-8.24,-11.66,-6.14" data-x1="-5.58" data-pos="67% 93%" data-pos-m="68.1% 50%" data-zoom-m="1.442" data-xm="49.88,26.03,44.9,64.44">
+    <img src="assets/home/hero-ceramicist-0839.webp" alt="" data-x="-6.84,-8.05,-4.33" data-x1="1.38" data-pos="36% 44.9%" data-pos-m="31.5% 50%" data-zoom-m="1.101" data-xm="65.84,62.38,67.72,56.67">
   </div>
   <h1 class="hero-text"><span class="word">Tackling</span><span class="word">AI&rsquo;s</span><span class="word">threat</span><span class="word">to work</span></h1>
 </div>
@@ -216,24 +216,31 @@ if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.suppo
    data-x1="6.7"            desktop: moves the first headline line off centre by that many vw while the photo shows
    data-pos-m="29% 50%"     phones: the crop anchor, replacing data-pos
    data-zoom-m="1.15"       phones: the photo is 1.15x the hero's height, pinned to its bottom edge (lifts a face above the
-                            headline); "1.45 top" pins it to the top edge instead (drops a face below the headline) */
+                            headline); "1.45 top" pins it to the top edge instead (drops a face below the headline)
+   data-xm="38,35,41,56"    phones: where the centre of each headline line sits while the photo shows, in vw from the left */
 (function () {
-  var imgs = [].slice.call(document.querySelectorAll('.hero-img img')), first = document.querySelector('.hero-text .word');
+  var imgs = [].slice.call(document.querySelectorAll('.hero-img img')), words = [].slice.call(document.querySelectorAll('.hero-text .word')), first = words[0];
   if (!imgs.length) return;
-  var phone = window.innerWidth <= 767;
-  if (phone) imgs.forEach(function (im) {
-    var pos = im.getAttribute('data-pos-m'), zm = (im.getAttribute('data-zoom-m') || '').split(' '), zoom = parseFloat(zm[0]);
-    if (pos) im.style.objectPosition = pos;
-    if (zoom > 1) { im.style.height = (zoom * 100) + '%'; if (zm[1] === 'top') im.style.bottom = 'auto'; else im.style.top = 'auto'; }
-  });
-  function line1() {
+  var phone;
+  function photos() {
+    imgs.forEach(function (im) {
+      var pos = im.getAttribute('data-pos-m'), zm = (im.getAttribute('data-zoom-m') || '').split(' '), zoom = parseFloat(zm[0]);
+      im.style.objectPosition = (phone && pos) || im.getAttribute('data-pos') || '';
+      im.style.height = im.style.top = im.style.bottom = '';
+      if (phone && zoom > 1) { im.style.height = (zoom * 100) + '%'; if (zm[1] === 'top') im.style.bottom = 'auto'; else im.style.top = 'auto'; }
+    });
+  }
+  function lines() {
     var on = imgs.filter(function (i) { return i.classList.contains('on'); })[0];
     if (!on || !first) return;
-    var x = phone ? '' : on.getAttribute('data-x1');
-    first.style.setProperty('--x', (x || '0') + 'vw');
+    var xm = phone ? (on.getAttribute('data-xm') || '').split(',') : [];
+    words.forEach(function (w, n) { w.style.left = xm[n] && xm[n].trim() !== '' ? parseFloat(xm[n]) + 'vw' : ''; });
+    first.style.setProperty('--x', ((!phone && on.getAttribute('data-x1')) || '0') + 'vw');
   }
-  line1();
-  if (window.MutationObserver) imgs.forEach(function (im) { new MutationObserver(line1).observe(im, { attributes: true, attributeFilter: ['class'] }); });
+  function apply() { phone = window.innerWidth <= 767; photos(); lines(); }
+  apply();
+  window.addEventListener('resize', apply);
+  if (window.MutationObserver) imgs.forEach(function (im) { new MutationObserver(lines).observe(im, { attributes: true, attributeFilter: ['class'] }); });
 })();
 </script>
 <script>

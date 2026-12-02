@@ -1393,3 +1393,11 @@ html:not(.bw-js) .mlink::after { content: none; }
 @media (min-width: 768px) and (max-width: 923px) {
   .wwa-hero .para { font-size: 1.95vw; }
 }
+/* Home hero on phones, from the mock-ups of 2 December (412 x 780). The headline sits in the lower half (its middle 71.8%
+   of the way down, kept 20px clear of the bottom on short screens) at 15.53vw, the 64px of the mock-ups. Every line is
+   placed by its centre, which the Home page's footer code sets per photo from data-xm on the hero images. */
+@media (max-width: 767px) {
+  .hero .hero-text { top: min(71.8%, calc(100% - 2.16em - 20px)); font-size: 15.53vw; }
+  .hero .hero-text .word { transform: translateX(calc(-50% + 2.8vw)); }
+  .hero.in .hero-text .word { transform: translateX(-50%); }
+}

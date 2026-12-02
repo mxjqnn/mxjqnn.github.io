@@ -842,7 +842,22 @@ From Breakwater's feedback document (`Final website feedback_vDec1`) and Max's n
 
 **Home "policy shop" photo.** In photo 0319 the woman sat low: her eyes were almost half-way down the frame and her shoulders were behind the lower-left step of the mask. The same file is now anchored to its bottom edge and enlarged 7.5% from there (`object-position: 50% 100%; scale: 1.075; transform-origin: 50% 100%` on `.who .slot-team img`, third embed), which puts her eyes a third of the way down on desktop and phones. No new asset, so the responsive variants made that morning still apply.
 
-**"Press & Media".** The `text-transform: capitalize` rule is gone from the third embed; Max renames the option in the CMS (Posts > Category > "Press & media" to "Press & Media"). The Insights filter button is retyped "Press & Media" with `data-cat="Press & Media"`. The site script compares a button's `data-cat` with each post's category letter for letter, so a small Code Embed, last in the `.journal` section on Our Insights, gives each button the exact spelling its category has in the list before the site script runs. The filter and a post's category link (`/insights?cat=...`) therefore work both before and after the rename. Until the option is renamed, the row tags and the post tag read "Press & media" while the button reads "Press & Media".
+**"Press & Media".** The `text-transform: capitalize` rule is gone from the third embed; Max renames the option in the CMS (Posts > Category > "Press & media" to "Press & Media"). The Insights filter button is retyped "Press & Media" with `data-cat="Press & Media"`. The site script compares a button's `data-cat` with each post's category letter for letter, so a small Code Embed, last in the `.journal` section on Our Insights, gives each button the exact spelling its category has in the list before the site script runs. The filter and a post's category link (`/insights?cat=...`) therefore work both before and after the rename. Max renamed the option the same day; staging shows "Press & Media" on the button, the row tags, the post tag and its link.
+
+## Home hero on phones, from the mock-ups of 2 December (2 December 2026)
+
+Max supplied three phone mock-ups (412 x 780), one per hero photo. Each was matched to its source photo by feature matching to read off the crop, and the headline boxes were measured from the pixels. Staging at 412 x 780 now sits within about one pixel of the mock-ups on all three photos.
+
+| Photo | Crop anchor (`data-pos-m`) | Zoom (`data-zoom-m`) | Line centres, vw (`data-xm`) |
+| --- | --- | --- | --- |
+| Welder | 13% 50% (was 28%) | 1 (was 1.08) | 37.74, 35.07, 40.78, 55.95 |
+| Buffalo | 68.1% 50% (was 73%) | 1.442, pinned to the bottom (was 1.4, pinned to the top) | 49.88, 26.03, 44.9, 64.44 |
+| Ceramicist | 31.5% 50% (was 23%) | 1.101 (was 1.15) | 65.84, 62.38, 67.72, 56.67 |
+
+- **Headline.** On phones it sits in the lower half: its middle is 71.8% of the way down the hero (it was centred), and it never comes closer than 20 px to the bottom on short screens. The size is 15.53vw, the 64 px of the mock-ups (it was 15vw). Third embed.
+- **Lines.** Every line, the first included, now has its own position per photo. `data-xm` on each hero Image holds the centre of each of the four lines in vw from the left edge; the Home page's footer code reads it for the photo on show and sets each line's `left`, and the third embed centres every line on that point on phones. The desktop attributes (`data-x`, `data-x1`, `data-pos`) are untouched. The footer code now also re-applies itself when the window is resized, so turning a phone on its side swaps cleanly between the phone and desktop settings.
+- **Not matched, on purpose.** The mock-ups' dark boxes hug the letters; the site's boxes keep their usual padding (0.14em each side), so each box is about 8 px wider on each side with the letters in the mock-ups' positions. The rows are 69.1 px tall against the mock-ups' 70 (the site's 1.08 line height), so lines sit within 2 px of the mock-ups vertically.
+- **Other screen sizes.** The photo scales with the height of the screen and the headline with its width, so on a shorter phone the headline sits higher against the photo than in the mock-ups.
 
 ## Where to change things later
 

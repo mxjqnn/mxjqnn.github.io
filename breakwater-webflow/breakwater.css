@@ -1352,3 +1352,32 @@ html:not(.bw-js) .mlink::after { content: none; }
   .jfilter .jsearch-input::placeholder { color: rgba(43, 41, 41, .75); }
   .jfilter .jsearch-input:focus { background: var(--beige); border-bottom-color: var(--yellow); }
 }
+/* Our People hero headline, three lines since 2 December: Expertise / from / every angle (it was Turning / big / ideas /
+   into policy). The block starts one line lower, so the photo, whose lower edges the script pins to the last two
+   baselines, keeps the height it had. "Expertise" is wider than the space beside the photo and laps 2.6vw over its
+   left edge, highlight on top; "from" stops short of the photo and "every angle" runs into the photo's cut-out corner. */
+.wwa-hero .wwa-title { top: calc(26.09vw - var(--up)); z-index: 1; }
+.wwa-hero .wwa-title .line:nth-child(2) { --x: 10vw; }
+.wwa-hero .wwa-title .line:nth-child(3) { --x: 16vw; }
+@media (max-width: 767px) {
+  .wwa-hero .wwa-title { top: auto; }
+  .wwa-hero .wwa-title .line:nth-child(3) { margin-left: 16vw; }
+}
+/* Narrow desktop windows (768 px up to 1440, a half-screen browser on a laptop for instance). Three pieces of copy had
+   fixed pixel sizes inside layouts that scale with the window, so in a narrow window they outgrew their space: the
+   "Expertise from every angle" paragraph ran up under the section above, and the approach slides' titles wrapped to
+   three lines and sat on the paragraphs. They now scale with the window below 1440 px and are unchanged at and above it. */
+@media (min-width: 768px) {
+  .bridge .bridge-copy .para, .bridge .bridge-copy .more { font-size: clamp(14px, 1.39vw, 20px); }
+  .prong .ptitle { font-size: clamp(22px, 2.22vw, 32px); }
+  .prong .ppara { font-size: clamp(15px, 1.39vw, 20px); }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .bridge .bridge-copy { max-width: 45.8vw; }   /* out to the right gutter (42vw at full size), so the paragraph takes fewer lines in a narrow window */
+}
+/* Category names in title case wherever they show ("Press & Media"): the filter buttons and row tags on Our Insights, the
+   tag on a post. The CMS option keeps its stored name, which the filter matches on. */
+.jcat-btn, .jcat, .post-cat { text-transform: capitalize; }
+/* Our People: advisors sit above fellows since 2 December, so their backgrounds are swapped and the three groups still alternate. */
+.pgroup.pgroup-advisors { background: var(--light); }
+.pgroup.pgroup-fellows { background: var(--beige); }

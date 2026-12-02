@@ -786,6 +786,52 @@ Both are written by a short script, not typed out as fixed JSON, for two reasons
 
 **If a profile address changes**, change it in two places: the link in the Footer component, and the `sameAs` list in the Home page's footer code.
 
+## Client amends of 1 December and photo resolution (2 December 2026)
+
+From Breakwater's feedback document (`Final website feedback_vDec1`) and Max's notes.
+
+**Copy.**
+
+- Home: first paragraph ("Whole job categories could be eliminated, and others transformed beyond recognition."); "To many people, AI feels like an unstoppable wave".
+- Our Work hero: left paragraph now opens "Independent of political affiliation"; the right paragraph already had the requested wording.
+- Our Work approach slides: Policy (both paragraphs), R&D (second paragraph), and the third tab is now **People** (was Public) with both paragraphs rewritten. Slide titles unchanged.
+- Our People: paragraphs two and three reworded as supplied.
+- Big Questions (CMS): answers to questions 1 and 2 replaced; a new question 3, "How fast should AI change work? And who decides?" (not pinned to Home, no photo); the moonshot question is now question 4, "What would an Apollo program for good jobs look like?", with a new answer. One typo fixed in the supplied text: "first-of-their kind" to "first-of-their-kind". Home still shows three cards: questions 1, 2 and 4.
+- The Big Questions list on Our Work had no sort and showed items newest first, which matched the order only by accident; it now sorts by **Order**, ascending.
+
+**Our People header.** "Expertise / from / every angle", "Expertise" highlighted, as on Home (was "Turning / big / ideas / into policy"). The block starts one line lower so the hero photo keeps its height; "Expertise" laps 2.6vw over the photo's left edge with the highlight on top. Styles in the third embed.
+
+**People.**
+
+- Advisors now sit above fellows; the two groups' backgrounds are swapped so the three still alternate. The Home tiles still read Team, Fellows, Advisors.
+- Order within each group (the Order field): advisors alphabetical by first name; senior fellows alphabetical by first name, then fellows alphabetical by first name. The team keeps its seniority order.
+- New team members, no photos supplied (placeholder shown): **Becky Lee**, Director, Early Career Lab (placed fifth, after Anmol Chaddha) and **Marie Revers**, Manager, Operations (sixth). Their position in the order is a judgement by title.
+- New fellow **Kyla Scanlon**, role "Fellow", no photo; the bio field is required, so it reads "Bio coming soon." until hers arrives.
+
+**Home photo.** The "policy shop" slot now shows 20261111-BWIBuffalo-0319 (`policy-shop-buffalo-0319.webp`, 2800 px, full frame), replacing 1765.
+
+**Narrow desktop windows.** The "Expertise from every angle" paragraph and the approach slides' titles and paragraphs had fixed pixel sizes inside layouts that scale with the window. In a half-screen browser the paragraph ran up under the section above and the slide titles wrapped to three lines over the copy. From 768 px to 1440 px they now scale with the window (unchanged at 1440 and above), and below 1200 px the Home paragraph runs out to the right gutter. Third embed.
+
+**Categories in title case.** "Press & Media" on the Insights filter buttons, the row tags and the post tag, by `text-transform: capitalize` in the third embed. The CMS option keeps its stored name ("Press & media"), which the filter matches on; the connector cannot rename an option. A category whose name includes a small word ("and", "of") would have that capitalised too. The Our Work section label is retyped "Press & Media".
+
+**Photo resolution.** Every image on Home, Our Work, Our People, Our Insights, Join Us and the three long posts was measured against the size it is drawn at, on a retina laptop (1440 px at 2x), a large monitor (2560 px) and a phone (390 px at 3x).
+
+| Photo | Was | Now | Source |
+| --- | --- | --- | --- |
+| Home hero, three slides | 2880 px wide | 3891, 3428 and 3445 px (native size of Max's treated files) | `~/Downloads`, treated PNGs |
+| Home boardroom | 2400 | 3200 | stock, 8368 px |
+| Home policy shop | 2000 (1765) | 2800 (0319) | shoot, 8192 px |
+| Our Work hero | 2000 | 2923 (all the stock file has) | `01. Core/whatwedo-hero.jpg` |
+| Our Work approach, three slides | 2400 | 2925, 3008 and 2924 (all the stock files have) | `01. Core/whatwedo-approachscroll-*.jpg` |
+| Join Us hero | 2400 | 2925 (all the stock file has) | `01. Core/contact-hero.jpg` |
+| Our People hero | 3200 | 4096 | shoot, 8192 px |
+| Our People potter, headphones | 1200 | 2000, 1950 | stock |
+
+- Site assets carry `-hi` in their names (`hero-welder-1474-hi.webp` and so on); the local files keep their old names. The earlier assets are still in the asset panel, unused.
+- **Responsive variants.** Assets uploaded through the connector have no smaller variants until they are regenerated in the Designer (Cmd+Shift+I on Home, Our Work, Our People and Join Us, then publish). Until then every screen downloads the full files: about 2.4 MB of photos on Home.
+- Not changed, and why: the six images inside "The Messy Middle" (four) and "The Invisible Disruption" (two) that are enlarged 1.3 to 3.8 times are already the full size of the files on Molly's Substack (405 x 636, 750 x 830, 937 x 253, 1012 x 676, 936 x 687, 1197 x 785); only her original charts would be sharper. The press cards (854 px) and the portraits (1080 px) are at or near their drawn size.
+- On phones the Home hero photos are drawn from a tall slice of a wide photo and are enlarged about 2.3 to 2.8 times on a 3x screen, because the browser picks the file by the width of the screen. Serving bigger files there would add roughly 0.7 MB to the phone page; left as it is.
+
 ## Where to change things later
 
 Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting the file contents between the `<style>` or `<script>` tags.

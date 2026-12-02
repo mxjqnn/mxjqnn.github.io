@@ -186,8 +186,9 @@ if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.suppo
   <div class="foot-bottom">
     <p class="legal">Breakwater Initiative is a fiscally sponsored project of RF Catalytic Capital.<br>&copy; 2026 Breakwater Initiative. All rights reserved.</p>
     <div class="foot-links">
-      <a class="wipe" href="#">LinkedIn</a>
-      <a class="wipe" href="#">X</a>
+      <a class="wipe" href="https://www.linkedin.com/company/146755859" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="wipe" href="https://x.com/breakwaterintv" target="_blank" rel="noopener">X</a>
+      <a class="wipe" href="https://www.instagram.com/breakwaterintv/" target="_blank" rel="noopener">Instagram</a>
       <a class="wipe" href="privacy.html">Privacy policy</a>
       <a class="wipe" href="accessibility.html">Accessibility</a>
     </div>
@@ -196,5 +197,32 @@ if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.suppo
 
 <div id="bw-foot" hidden></div>
 <script src="breakwater.js"></script>
+<!-- Posts template footer code in Webflow (Page settings > Custom code > Before </body> tag) -->
+<script>
+/* Structured data for search engines (schema.org JSON-LD): describes the post as an article. Everything is read from
+   the page itself (title, excerpt, date, author, category, first image), so a new post needs nothing doing here. */
+(function () {
+  var d = document, o = location.origin;
+  function t(s) { var e = d.querySelector(s); return e ? e.textContent.trim() : ''; }
+  var title = t('.post-title'); if (!title) return;
+  function iso(s) {   // "2026-10-22", "22nd October 2026" or "October 22, 2026" -> "2026-10-22"
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return m[1] + '-' + m[2] + '-' + m[3];
+    var y = (s.match(/\b\d{4}\b/) || [])[0], day = (s.replace(y || '', '').match(/\d{1,2}/) || [])[0], mon = 0;
+    (s.match(/[A-Za-z]{3,}/g) || []).forEach(function (w) { var n = 'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(w.slice(0, 3).toLowerCase()); if (n >= 0 && n % 3 === 0) mon = n / 3 + 1; });
+    return y && day && mon ? y + '-' + ('0' + mon).slice(-2) + '-' + ('0' + day).slice(-2) : '';
+  }
+  var url = o + location.pathname, icon = d.querySelector('link[rel="apple-touch-icon"]'), desc = d.querySelector('meta[name="description"]');
+  var org = { '@type': 'Organization', '@id': o + '/#organization', name: 'Breakwater Initiative', url: o + '/' };
+  if (icon) org.logo = icon.href;
+  var who = t('.post-author'), date = iso(t('.post-date')), cat = t('.post-cat-text'), img = d.querySelector('.post-body img');
+  var art = { '@context': 'https://schema.org', '@type': 'Article', headline: title, url: url, mainEntityOfPage: url, publisher: org,
+    author: !who || /breakwater|team/i.test(who) ? org : { '@type': 'Person', name: who } };
+  var ex = t('.post-ex') || (desc ? desc.getAttribute('content') : ''); if (ex) art.description = ex;
+  if (date) art.datePublished = date;
+  if (cat) art.articleSection = cat;
+  if (img && img.src) art.image = img.currentSrc || img.src;
+  var s = d.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(art); d.head.appendChild(s);
+})();
+</script>
 </body>
 </html>

@@ -767,6 +767,25 @@ Now every `.line` paints above the lines after it (`position: relative` and a `z
 
 At 767 px and below, where the search drops to its own full-width row and the posts go to one column, the search field (`.jsearch-input`) takes the look of the contact form's fields (`.cfield`): 56 px tall, 18 px side padding, the `#E7E1DB` fill, a 1 px dark underline, 16 px type and the darker placeholder; in use the fill goes to beige and the underline to yellow. From 768 px up it keeps the plain underlined field in the filter row. In the third styles embed. If the contact fields' look changes, change this rule with them.
 
+## Footer social links and structured data (2 December 2026)
+
+**Footer.** The Footer component's LinkedIn and X links, placeholders until now, point to Breakwater's profiles, and an Instagram link is added after them (same `wipe` class). All three open in a new tab.
+
+| Link | Address |
+| --- | --- |
+| LinkedIn | `https://www.linkedin.com/company/146755859` |
+| X | `https://x.com/breakwaterintv` |
+| Instagram | `https://www.instagram.com/breakwaterintv/` |
+
+**Structured data** (schema.org JSON-LD, for search engines; nothing a visitor sees).
+
+- **Home**: `Organization` (name, address, logo, description, and the three profiles above as `sameAs`) and `WebSite` (the site's name, published by the organisation). In the **Home page's footer code**, after the hero script.
+- **Posts**: `Article` on every post, in the **Posts template's footer code**. Headline, excerpt, date, author, category and the first image in the body are read from the page. An author containing "Breakwater" or "team" is given as the organisation; anyone else as a person. Press posts have no image in the body, so theirs carries none.
+
+Both are written by a short script, not typed out as fixed JSON, for two reasons: the address is taken from wherever the page is served, so staging and the live domain are both right without an edit at launch; and post titles with quotation marks cannot break the data. Google reads structured data added this way. The logo is the site's 180 px touch icon. Mirrored at the end of `reference.html` and `post.html`.
+
+**If a profile address changes**, change it in two places: the link in the Footer component, and the `sameAs` list in the Home page's footer code.
+
 ## Where to change things later
 
 Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting the file contents between the `<style>` or `<script>` tags.

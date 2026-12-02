@@ -36,7 +36,7 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 - [x] Featured and pinned posts: none at launch (decided 4 November). *Both slots stay hidden until a post is marked Featured or Pin to What we do.*
 - [x] Big Questions: cut to three real questions on 3 November, all three pinned to Home.
 - [x] Hidden FAQ blocks on Our People and Join Us: stay hidden (decided 15 October).
-- [ ] Footer: the LinkedIn and X links are still `#`. *The legal line and the Privacy and Accessibility links are done.*
+- [x] Footer links (2 December): LinkedIn, X and Instagram point to Breakwater's profiles and open in a new tab, on every page; the legal line and the Privacy and Accessibility links were already done.
 - [x] Nav and drawer: the phone drawer's first link reads Home and goes to the home page (4 November).
 - [x] Join Us page copy and the email address (hello@breakwaterinitiative.org).
 - [x] Full read-through of every page (4 November).
@@ -75,12 +75,12 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 - [x] Collection templates: the People, Big Questions and FAQs templates all return 404 on staging (none of their item pages is reachable), and each carries a noindex tag in its page head code as a safeguard (4 November); Webflow will not draft a template through the API. *The Authors collection and its template were deleted on 27 November.*
 - [x] Open Graph: every page, including posts, shares the Breakwater logo card (`assets/og-breakwater.png`, 1200 x 630) and copies its title and description from the SEO fields (4 November). *Test with the LinkedIn Post Inspector and X card validator after launch.*
 - [x] Crawlable internal links: the Insights rows, the post page's Read more rows, the press cards and the agenda card now link to the current post in the published HTML (set to Collection page > Current Post in the Designer, 4 November). *The Featured card on Insights is static and stays `#` until the script fills it.*
-- [ ] No remaining `#` links: the footer's LinkedIn and X (see section 1). *The filter buttons, Load more and the approach tabs are `#` by design as the script handles them; they could become buttons.*
+- [x] No remaining `#` links (2 December crawl of the seven pages and six posts): the footer's were the last. *What is left is `#` by design, as the script handles it: the menu button and its close button, the filter buttons, Load more, the approach tabs, the Featured card on Insights until a post is marked, and the hidden per-person link slots that stay empty for people without that network. They could become buttons.*
 - [x] Heading structure sensible on every page; no empty headings. *Checked 4 November.*
 - [x] Alt text: no image on any page is missing an alt attribute. *The press and post images carry alt text from the CMS; decorative images are marked empty.*
 - [x] Sitemap: Auto-generate sitemap is on (4 November); `/sitemap.xml` lists the seven static pages and the six posts. *robots.txt disallows everything, which is right while the password is on; at launch, "Disable Webflow subdomain indexing" on so the webflow.io copy is never indexed, and confirm robots.txt allows the live domain.*
 - [ ] Canonical domain: no custom domain is connected yet. *Choose `www` or bare, redirect the other, SSL on.*
-- [ ] Structured data: none yet. *Organization JSON-LD on Home (name, logo, URL, sameAs); Article JSON-LD on posts if wanted. C can write both.*
+- [x] Structured data (2 December): Home carries Organization (name, address, logo, description, the three social profiles) and WebSite (the site's name); every post carries Article (headline, excerpt, date, author, category, first image if it has one). *Built by a short script on each page from the page's own content and address, so nothing needs editing at launch or for a new post. Checked on staging for Home and all six posts; run Google's Rich Results test on the live URL at launch (it cannot get past the staging password).*
 - [x] Post slugs final. *The three press posts were renamed to the outlet names on 4 November (`new-york-times`, `cnn`, `platformer`); the Ideas slugs are the titles.*
 - [ ] After launch: Google Search Console and Bing Webmaster verified, sitemap submitted, live URL inspected and indexed.
 

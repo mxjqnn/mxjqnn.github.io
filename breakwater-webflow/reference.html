@@ -199,8 +199,9 @@ if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.suppo
   <div class="foot-bottom">
     <p class="legal">Breakwater Initiative is a fiscally sponsored project of RF Catalytic Capital.<br>&copy; 2026 Breakwater Initiative. All rights reserved.</p>
     <div class="foot-links">
-      <a class="wipe" href="#">LinkedIn</a>
-      <a class="wipe" href="#">X</a>
+      <a class="wipe" href="https://www.linkedin.com/company/146755859" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="wipe" href="https://x.com/breakwaterintv" target="_blank" rel="noopener">X</a>
+      <a class="wipe" href="https://www.instagram.com/breakwaterintv/" target="_blank" rel="noopener">Instagram</a>
       <a class="wipe" href="privacy.html">Privacy policy</a>
       <a class="wipe" href="accessibility.html">Accessibility</a>
     </div>
@@ -233,6 +234,22 @@ if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.suppo
   }
   line1();
   if (window.MutationObserver) imgs.forEach(function (im) { new MutationObserver(line1).observe(im, { attributes: true, attributeFilter: ['class'] }); });
+})();
+</script>
+<script>
+/* Structured data for search engines (schema.org JSON-LD): who Breakwater is, its logo and social profiles, and the
+   site's name. Built here, not typed out, so the address is always the domain the page is served from (staging or
+   live). Update the three profile addresses here if they change; the footer links are separate. */
+(function () {
+  var d = document, o = location.origin, m = d.querySelector('meta[name="description"]'), i = d.querySelector('link[rel="apple-touch-icon"]');
+  var org = { '@type': 'Organization', '@id': o + '/#organization', name: 'Breakwater Initiative', url: o + '/',
+    sameAs: ['https://www.linkedin.com/company/146755859', 'https://x.com/breakwaterintv', 'https://www.instagram.com/breakwaterintv/'] };
+  if (i) org.logo = i.href;
+  if (m) org.description = m.getAttribute('content');
+  var site = { '@type': 'WebSite', '@id': o + '/#website', name: 'Breakwater Initiative', url: o + '/', publisher: { '@id': o + '/#organization' } };
+  var s = d.createElement('script'); s.type = 'application/ld+json';
+  s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, site] });
+  d.head.appendChild(s);
 })();
 </script>
 </body>

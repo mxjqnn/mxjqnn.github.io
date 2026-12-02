@@ -114,7 +114,18 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
   | SEO | 66 | 66 | 66 | 66 |
 
   *Home is back where it was before the swap: 74 to 75 on mobile with a 5.2 to 5.4 s largest paint (76 and 5.2 s on 26 November; 66 and 11.5 s while the variants were missing), and the page is lighter (750 KB on mobile against 790 KB). Home desktop reads 88 to 89 against 92: its largest paint is quicker (1.6 to 1.7 s against 1.8 s) and it downloads less (953 KB against 1,124 KB); the difference is Lighthouse's Speed Index (2.0 s against 0.9 s), which times how the hero paints in, not what is downloaded. Not traced further. The other three pages did not change, and each had one poor run out of two (Our People mobile 59 with the staging server taking 4.0 s to answer; Our Work mobile 76; the post 58 on mobile and 87 on desktop), which is run-to-run noise on staging: their better runs match 26 November.*
-- [ ] Photos re-exported at higher resolution on 2 December (thirteen files: the Home hero slides, boardroom and new policy-shop photo; the Our Work hero and approach slides; the Our People hero, potter and headphones; the Join Us hero). *To do in the Designer: regenerate responsive images (Cmd+Shift+I) on Home, Our Work, Our People and Join Us, then publish. Until then every screen downloads the full-size files, about 2.4 MB of photos on Home. Then re-run Lighthouse.*
+- [x] Photos re-exported at higher resolution on 2 December (thirteen files: the Home hero slides, boardroom and new policy-shop photo; the Our Work hero and approach slides; the Our People hero, potter and headphones; the Join Us hero). *Responsive images regenerated in the Designer and published the same day: all thirteen now carry a 500 to 2600 px srcset (to 3200 px for the Home hero slides and the People hero). Per Home hero slide, a 3x phone gets the 1600 px file (101 to 122 KB), a 1920 px monitor the 2000 px one (143 to 167 KB) and a 1440 px retina laptop the 3200 px one (291 to 355 KB). Lighthouse run twice after that, with Join Us added:*
+
+  | 2 December (run 1, run 2) | Home | Our Work | Our People | Join Us | Post (CNN) |
+  |---|---|---|---|---|---|
+  | Performance, mobile | 75, 76 | 90, 72 | 73, 84 | 82, 91 | 85, 82 |
+  | Performance, desktop | 90, 90 | 97, 95 | 87, 86 | 96, 95 | 95, 94 |
+  | LCP mobile | 5.1 s, 5.2 s | 3.1 s, 4.9 s | 4.8 s, 3.7 s | 4.4 s, 3.1 s | 3.7 s, 3.9 s |
+  | Accessibility | 100 | 100 | 100 | 100 | 100 |
+  | Best practices | 100 | 100 | 100 | 100 | 96 |
+  | SEO | 66 | 66 | 66 | 66 | 66 |
+
+  *Nothing fell with the larger photos. Home is where it was on 27 November (74 to 75 mobile, 88 to 89 desktop) and downloads 632 KB on Lighthouse's phone and 956 KB on its desktop (750 KB and 953 KB then). The two low mobile runs (Our Work 72, Our People 73) are the ones where the staging server took 1.7 s to answer. Our People downloads 2.0 MB on the phone test, 1.75 MB of it portraits, which is the heavier no-fill portraits of 30 November and not the re-exported photos (its hero is 52 KB there). Join Us, measured for the first time, downloads 2.0 MB on the phone test and 3.9 MB on desktop, and almost none of that is the photo (38 to 98 KB): 1.7 MB per form is Cloudflare Turnstile, the spam check Webflow adds to forms, which loads after the page has painted and does not hold back the scores.*
 - [x] Fonts: Regular and Bold are preloaded from the site head (4 November); Italic is not used above the fold and is not preloaded.
 - [x] Site settings > Publishing: minify HTML, CSS and JS on (4 November).
 - [x] Lighthouse re-run on 4 November (Lighthouse 12 from the terminal, through the password gate), with the hero intro kept as designed. Two runs: the first before the eager heroes and lighter tiles, the second after.
@@ -129,7 +140,7 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
   | SEO | 66 | 66 | 66 | 66 |
 
   *The SEO score is only "page is blocked from indexing" (robots.txt while the password is on) and will clear at launch. The spread between runs is the staging server's time to first byte, which swung from 0.5 s to 2.9 s between runs (Our People desktop's 62 is a 2.9 s wait); the live domain, without the password gate, should be steadier. Home mobile is held back by the hero intro, which stays. The post page's 96 is the YouTube embed's third-party cookies. What is left is the people portraits, which Lighthouse counts as oversized on a 1x screen but which a retina phone needs at 1080 px.*
-- [x] Total page weight on Our People with the fellows' and advisors' photos in (26 November): about 1.45 MB, of which 1.2 MB is images (the hero plus 22 portraits; three people still have no photo). *Portraits below the fold load lazily, so a visitor who does not scroll downloads far less. On 30 November the fellows' and advisors' photos were re-cut with no background added and are taller files, 1.3 MB for the seventeen against 0.8 MB, so the page is about 0.5 MB heavier; Lighthouse not re-run since.*
+- [x] Total page weight on Our People with the fellows' and advisors' photos in (26 November): about 1.45 MB, of which 1.2 MB is images (the hero plus 22 portraits; three people still have no photo). *Portraits below the fold load lazily, so a visitor who does not scroll downloads far less. On 30 November the fellows' and advisors' photos were re-cut with no background added and are taller files, 1.3 MB for the seventeen against 0.8 MB, so the page is about 0.5 MB heavier; Lighthouse on 2 December measured 2.0 MB on its phone test and 1.4 MB on desktop.*
 
 ## 6. Forms, integrations and tracking (B decides, D sets)
 

@@ -162,6 +162,7 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 ## 8. Webflow housekeeping (D)
 
 - [x] Authors collection and its template deleted (27 November); the Field notes option was deleted on 4 November and the draft Terms and Company pages are gone.
+- [ ] Rename the Posts category "Press & media" to "Press & Media" in the CMS (Posts collection settings > Category). *The filter button on Our Insights already reads "Press & Media" and matches either spelling (2 December); until the rename, the tags on the rows and on the posts read "Press & media".*
 - [ ] Remove unused classes (Style manager > Clean up) and unused assets (the old studio hero, the first person placeholder, the placeholder home photos). *The seventeen fellow and advisor portraits with extended backgrounds (`person-<slug>.webp`) were deleted on 30 November, after the `-v2` files replaced them.*
 - [ ] Check the Navigator on every page for stray empty elements or hidden test blocks.
 - [ ] Components: Styles, Header, Footer, Wave CTA and Newsletter are single components; no page has a detached copy.

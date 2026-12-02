@@ -812,7 +812,7 @@ From Breakwater's feedback document (`Final website feedback_vDec1`) and Max's n
 
 **Narrow desktop windows.** The "Expertise from every angle" paragraph and the approach slides' titles and paragraphs had fixed pixel sizes inside layouts that scale with the window. In a half-screen browser the paragraph ran up under the section above and the slide titles wrapped to three lines over the copy. From 768 px to 1440 px they now scale with the window (unchanged at 1440 and above), and below 1200 px the Home paragraph runs out to the right gutter. Third embed.
 
-**Categories in title case.** "Press & Media" on the Insights filter buttons, the row tags and the post tag, by `text-transform: capitalize` in the third embed. The CMS option keeps its stored name ("Press & media"), which the filter matches on; the connector cannot rename an option. A category whose name includes a small word ("and", "of") would have that capitalised too. The Our Work section label is retyped "Press & Media".
+**Categories in title case.** First done with `text-transform: capitalize` in the third embed; replaced later the same day by renaming the category itself (see "Follow-ups of 2 December" below). The Our Work section label is retyped "Press & Media".
 
 **Photo resolution.** Every image on Home, Our Work, Our People, Our Insights, Join Us and the three long posts was measured against the size it is drawn at, on a retina laptop (1440 px at 2x), a large monitor (2560 px) and a phone (390 px at 3x).
 
@@ -831,6 +831,18 @@ From Breakwater's feedback document (`Final website feedback_vDec1`) and Max's n
 - **Responsive variants.** Assets uploaded through the connector have no smaller variants until they are regenerated in the Designer (Cmd+Shift+I on Home, Our Work, Our People and Join Us, then publish). Max regenerated them on 2 December and staging was published after: all thirteen photos carry a 500 to 2600 px srcset (to 3200 px for the Home hero slides and the People hero), where before every screen downloaded the full files (about 2.4 MB of photos on Home). On a 1440 px retina laptop the three Our Work approach slides and the Join Us hero are still served as the full files (135 to 442 KB), because they are drawn wider than the largest variant. Lighthouse numbers are in LAUNCH-CHECKLIST.md.
 - Not changed, and why: the six images inside "The Messy Middle" (four) and "The Invisible Disruption" (two) that are enlarged 1.3 to 3.8 times are already the full size of the files on Molly's Substack (405 x 636, 750 x 830, 937 x 253, 1012 x 676, 936 x 687, 1197 x 785); only her original charts would be sharper. The press cards (854 px) and the portraits (1080 px) are at or near their drawn size.
 - On phones the Home hero photos are drawn from a tall slice of a wide photo and are enlarged about 2.3 to 2.8 times on a 3x screen, because the browser picks the file by the width of the screen. Serving bigger files there would add roughly 0.7 MB to the phone page; left as it is.
+
+## Follow-ups of 2 December (2 December 2026)
+
+**Our People hero photo moved right.** "Expertise" ends 28.1vw in (the highlight box included) and the photo used to start at 25.5vw, so the word ran over the photo's left edge. From 768 px up the photo now starts at 30vw and is 67.3vw wide (it was 71.8vw): its right edge has not moved, so it is 4.5vw narrower and loses a little off each side of the crop. The gap to the word is 1.9vw up to about 1570 px wide, and grows above that as the headline reaches its 96 px cap. The stepped mask keeps its proportions. Phones are unchanged (the layout stacks there). Third embed: `.wwa-hero .slot-studio`.
+
+**Our People hero paragraphs in narrow windows.** Found while checking the above: from 768 px to about 880 px wide (an upright iPad included) the second paragraph ran into the third and into the headphones photo, because the paragraphs stayed at 18 px while their positions shrank with the window. From 768 to 923 px they now scale with the window (15 px at 768); at 924 px and up nothing changes. Third embed: `.wwa-hero .para`.
+
+**Home people tiles.** Now Team, Advisors, Fellows, the order of the groups on Our People. The Advisors link block was moved ahead of Fellows; the links are unchanged.
+
+**Home "policy shop" photo.** In photo 0319 the woman sat low: her eyes were almost half-way down the frame and her shoulders were behind the lower-left step of the mask. The same file is now anchored to its bottom edge and enlarged 7.5% from there (`object-position: 50% 100%; scale: 1.075; transform-origin: 50% 100%` on `.who .slot-team img`, third embed), which puts her eyes a third of the way down on desktop and phones. No new asset, so the responsive variants made that morning still apply.
+
+**"Press & Media".** The `text-transform: capitalize` rule is gone from the third embed; Max renames the option in the CMS (Posts > Category > "Press & media" to "Press & Media"). The Insights filter button is retyped "Press & Media" with `data-cat="Press & Media"`. The site script compares a button's `data-cat` with each post's category letter for letter, so a small Code Embed, last in the `.journal` section on Our Insights, gives each button the exact spelling its category has in the list before the site script runs. The filter and a post's category link (`/insights?cat=...`) therefore work both before and after the rename. Until the option is renamed, the row tags and the post tag read "Press & media" while the button reads "Press & Media".
 
 ## Where to change things later
 

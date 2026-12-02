@@ -94,7 +94,7 @@ if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.suppo
   <div class="jfilter">
     <a class="jcat-btn wipe on" href="#" data-cat="All">All</a>
     <a class="jcat-btn wipe" href="#" data-cat="News">News</a>
-    <a class="jcat-btn wipe" href="#" data-cat="Press &amp; media">Press &amp; media</a>
+    <a class="jcat-btn wipe" href="#" data-cat="Press &amp; Media">Press &amp; Media</a>
     <a class="jcat-btn wipe" href="#" data-cat="Ideas">Ideas</a>
     <div class="jsearch"><input class="jsearch-input" type="search" placeholder="Search" aria-label="Search posts"></div>
   </div>
@@ -132,6 +132,12 @@ if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.suppo
   </div>
   <p class="jempty">No posts match that.</p>
   <a class="jmore wipe" href="#">Load more</a>
+  <!-- Code Embed, last in the section (2 December 2026). Each filter button takes the exact spelling of its category from the
+       posts in the list, because the site script compares the two letter for letter: a category can then be re-capitalised
+       in the CMS ("Press & media" to "Press & Media") without the filter or a post's category link breaking. -->
+  <script>
+  (function(){var c={};document.querySelectorAll('.journal .jrows .jcat').forEach(function(e){var t=e.textContent.trim();if(t)c[t.toLowerCase()]=t});document.querySelectorAll('.journal .jcat-btn').forEach(function(b){var k=(b.getAttribute('data-cat')||b.textContent.trim()).toLowerCase();if(c[k])b.setAttribute('data-cat',c[k])})})();
+  </script>
 </div>
 
 <!-- Wave -->

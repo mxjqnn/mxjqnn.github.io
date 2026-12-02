@@ -1375,9 +1375,21 @@ html:not(.bw-js) .mlink::after { content: none; }
 @media (min-width: 768px) and (max-width: 1199px) {
   .bridge .bridge-copy { max-width: 45.8vw; }   /* out to the right gutter (42vw at full size), so the paragraph takes fewer lines in a narrow window */
 }
-/* Category names in title case wherever they show ("Press & Media"): the filter buttons and row tags on Our Insights, the
-   tag on a post. The CMS option keeps its stored name, which the filter matches on. */
-.jcat-btn, .jcat, .post-cat { text-transform: capitalize; }
 /* Our People: advisors sit above fellows since 2 December, so their backgrounds are swapped and the three groups still alternate. */
 .pgroup.pgroup-advisors { background: var(--light); }
 .pgroup.pgroup-fellows { background: var(--beige); }
+/* Our People hero: the photo starts to the right of "Expertise" (which ends 28.1vw in), where it used to start at 25.5vw
+   and run under the word. Its right edge has not moved, so it is 4.5vw narrower. */
+@media (min-width: 768px) {
+  .wwa-hero .slot-studio { left: 30vw; width: 67.3vw; }
+}
+/* Home "policy shop" photo (0319): the woman sat low, with her eyes almost half-way down the frame and her shoulders behind
+   the lower-left step. The photo is anchored to its bottom edge and enlarged a little from there, which lifts her eyes to a
+   third of the way down. */
+.who .slot-team img { object-position: 50% 100%; scale: 1.075; transform-origin: 50% 100%; }
+/* Our People hero in narrow desktop windows and on tablets held upright (768 to 923 px): the three paragraphs stayed at
+   18 px while their positions shrank with the window, so the second ran into the third and into the headphones photo.
+   Below 924 px they now scale with the window (15 px at 768); at 924 px and up nothing changes. */
+@media (min-width: 768px) and (max-width: 923px) {
+  .wwa-hero .para { font-size: 1.95vw; }
+}

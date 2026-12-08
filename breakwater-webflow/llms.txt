@@ -22,7 +22,7 @@ People: Molly Kinder is CEO and Gretchen Phillips is President. Breakwater bring
 - Advisors: Anna Stansbury, Chris Hyams, David Autor, David Deming, Don Gips, Elizabeth Wilkins, Ganesh Sitaraman, Meghan Sullivan, Michael Toscano, Mike Kubzansky, Oren Cass, Roy Bahat, Sam Hammond, Sayash Kapoor.
 - Fellows: Asad Ramzanali, Bharat Chandar, Brad Littlejohn, Devesh Kodnani, Ioana Marinescu, Kyla Scanlon, Mary Olson, Rachel Lipson, Sam Hiner, Sam Manning, Will Raderman.
 
-Breakwater Initiative is a fiscally sponsored project of RF Catalytic Capital. Contact: hello@breakwaterinitiative.org.
+Breakwater Initiative launched publicly on December 8, 2026. It is a fiscally sponsored project of RF Catalytic Capital. Contact: hello@breakwaterinitiative.org.
 
 ## Pages
 
@@ -34,9 +34,10 @@ Breakwater Initiative is a fiscally sponsored project of RF Catalytic Capital. C
 
 ## Ideas
 
-- [The "Messy Middle"](https://breakwaterinitiative.org/posts/the-messy-middle): Essay by Molly Kinder, May 7, 2026. Why the years between today and post-AGI abundance will be the hardest political and economic problem of our generation, and why we can't skip past them.
-- [The Invisible Disruption](https://breakwaterinitiative.org/posts/the-invisible-disruption): Essay by Molly Kinder, June 9, 2026. AI could be to high school-educated women what deindustrialization was to men, and almost no one is noticing.
+- [It's Time to Build the Breakwater](https://breakwaterinitiative.org/posts/its-time-to-build-the-breakwater): Launch essay by Molly Kinder, December 8, 2026. Announces the launch of the Breakwater Initiative: why the usual answers to AI and jobs fall short, what Breakwater believes, the four hard questions it is starting with, and what to expect from it next.
 - [Enough with the Human Claw Machine](https://breakwaterinitiative.org/posts/enough-with-the-human-claw-machine): Essay by Molly Kinder, October 22, 2026. Why do we talk about people in jobs as though we're interchangeable?
+- [The Invisible Disruption](https://breakwaterinitiative.org/posts/the-invisible-disruption): Essay by Molly Kinder, June 9, 2026. AI could be to high school-educated women what deindustrialization was to men, and almost no one is noticing.
+- [The "Messy Middle"](https://breakwaterinitiative.org/posts/the-messy-middle): Essay by Molly Kinder, May 7, 2026. Why the years between today and post-AGI abundance will be the hardest political and economic problem of our generation, and why we can't skip past them.
 
 ## In the Media
 

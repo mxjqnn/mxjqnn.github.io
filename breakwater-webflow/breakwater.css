@@ -1401,3 +1401,11 @@ html:not(.bw-js) .mlink::after { content: none; }
   .hero .hero-text .word { transform: translateX(calc(-50% + 2.8vw)); }
   .hero.in .hero-text .word { transform: translateX(-50%); }
 }
+/* Posts, footnotes (8 December 2026). The script marks the notes that close a post (.fn; the first one .fn-first) and
+   links each raised number to its note and back. The notes are set smaller, under a hairline, so a long run of them
+   reads as notes and not as more of the essay. scroll-margin keeps a note or a number that was jumped to clear of the
+   fixed nav; the padding with its matching negative margin gives the small numbers a bigger target without moving anything. */
+.post-body p.fn { margin-bottom: .85em; font-size: 14px; line-height: 1.5; color: rgba(43, 41, 41, .75); scroll-margin-top: 96px; }
+.post-body p.fn-first { margin-top: 3.2em; padding-top: 1.8em; border-top: 1px solid rgba(43, 41, 41, .2); }
+.post-body sup a { padding: .5em .3em; margin: -.5em -.3em; text-decoration: none; scroll-margin-top: 35vh; }
+.post-body sup a:hover { text-decoration: underline; }

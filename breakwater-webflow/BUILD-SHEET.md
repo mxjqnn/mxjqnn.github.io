@@ -915,6 +915,50 @@ The footer code was replaced with the regenerated `tools/footer.min.js`, now wri
 
 Checked on staging (8 December): Our People shows ten team, thirteen advisor and eleven fellow cards in order, every portrait loads, and the pop-ups for the eight new or changed people show the right photo, bio, links and italics; Insights filters to the three media posts from the button and from `/insights?cat=In%20the%20Media`; a media post's tag reads "In the Media" and links to that address; Our Work (`/work`) shows the label and the three cards.
 
+Later on 8 December Max renamed the option in the CMS and published Roy Bahat's entry. Staging now shows fourteen advisors, and no page's source carries "Press & Media" any more (the script's retitling stays as a harmless fallback).
+
+## Launch essay: final text in the draft; footnotes on every post (8 December 2026)
+
+**The draft.** The Posts item that was called "Launch Essay" now holds the final essay: title, slug, excerpt (the Substack subtitle), author Molly Kinder, date 8 December 2026, category Ideas, Featured and pinned to Our Work as before, Image corners Square, no featured image. It is **still a draft**: the essay is under embargo until 6:00 a.m. Eastern on 8 December, the site publish does not publish a draft item, and its address returns 404 on staging. Publishing it is Max's call. For the same reason none of its text is in this repo, which is public: the working files sit in `assets/posts/` and are left out of git until the embargo has passed.
+
+**Source.** Max sent a PDF (v4, dated 12.4) and a Substack preview. The Substack preview is the later text (25 notes against the PDF's 24, several spellings and titles corrected, a new closing quote card), so the body is built from it and checked against it word for word.
+
+**`tools/substack-to-post.py`** turns a Substack post into the HTML the Body field takes: `python3 tools/substack-to-post.py <body.html> <out.html> [overrides.json]`, where `body.html` is the `body_html` value in the JSON inside the Substack page's `<script id="preloads-json">` (the page itself is rendered by script, so the article is not in its HTML). What it does:
+
+| Substack | Body field |
+| --- | --- |
+| Paragraphs, bold, italics, lists, links | Kept; every other attribute dropped |
+| `h2` section heads | `h2` |
+| `h4` sub-heads | `h3` (the post template styles `h2` and `h3`) |
+| Pull quotes and call-out boxes | `<blockquote>`, without the bold Substack sets them in (the template's quote is already larger, with the yellow rule) |
+| Footnote markers | `<sup>n</sup>` |
+| Footnotes | Closing paragraphs `<p><sup>n</sup> text</p>`, as in the other posts |
+| Images | Whatever `overrides.json` gives for each, in order; a line of small print straight after an image becomes its `<figcaption>` |
+| Subscribe box | Whatever `overrides.json` gives (nothing, here) |
+| Google redirect links, `utm_` parameters | Unwrapped; dropped |
+| Links holding only punctuation | Unlinked |
+
+`overrides.json` also takes a `replace` list of exact old and new strings; each old string must occur exactly once, or the script stops.
+
+**Choices made for this essay** (all in its overrides file):
+
+- The portrait strip is the 2400 px figure already in the draft, centred, with Substack's caption as its `<figcaption>`. The same five people, in the same order, as Substack's strip.
+- Substack's second image is a quote card (a picture of text). On the site it is the same quote as a `<blockquote>`, with the bold of its last sentence kept, so it is real text for search and screen readers. The card can go in as an image instead if Breakwater prefer.
+- The subscribe box is dropped; the essay's closing "Subscribe here" links to the Substack's subscribe page.
+- Links repaired: one to a non-existent `www.breakwater` address now goes to `/people`; the link to the site goes to `/`; an SSRN link that was a signed download URL, already expired, goes to the paper's abstract page; one Google redirect unwrapped.
+- **One link removed and still needed:** an article title in the body linked to a placeholder address ending `tktk`. The title is left as plain text until Breakwater supply the address.
+- Two typing slips mended: a straight-then-curly apostrophe after an italic title, and a full stop set in bold on its own.
+- Left as the author has them: spaced hyphens used as dashes, an "a" where "an" is usual, footnote numbers placed before the punctuation, and links to two of Molly Kinder's own Substack posts that also exist as posts on this site.
+
+**Footnotes, on every post.** Twenty-five notes after the closing line read as more of the essay, so the post template now treats notes as notes. This needs nothing from an author beyond the existing convention: a raised number in the text, and at the end of the post one paragraph per note that opens with the same raised number.
+
+- The script (`breakwater.js`, the post section) finds the run of closing paragraphs that starts at the first one opening with a raised number, gives them `.fn` (the first also `.fn-first`) and the id `fn-N`, and turns each raised number in the text into a link to its note (`#fn-N`, labelled "Footnote N"; the first carries the id `fnref-N`) and the number at the start of each note into a link back (`#fnref-N`, labelled "Back to the text"). Raised text that is not a number, such as a thanks line set small at the top of a post, is left alone.
+- The CSS (end of the "Later fixes" section, so in the third styles embed) sets the notes at 14px in a lighter grey under a hairline, and gives the notes and the numbers a `scroll-margin-top` (96px; 35vh for the way back) so a target lands clear of the fixed nav.
+- **Webflow's own script hijacks same-page links**: it glides to the target and stops with it under the fixed nav, ignoring `scroll-margin`. So a click on a footnote link is caught on `window` in the capture phase and kept from Webflow (`stopPropagation`, no `preventDefault`), and the browser's own jump runs. The reference pages have no Webflow script, so this only showed on staging: test same-page links there.
+- Images in a post load lazily and have no height until they arrive, so one that loaded above the target after a jump pushed it out of view. On a footnote click the post's unloaded images are switched to eager, and the jump is repeated as each one lands, for four seconds at most, and not at all once the reader scrolls or touches the page.
+
+The third styles embed and the footer code were replaced (`tools/styles-c.min.css`, `tools/footer.min.js`) and the site published to staging. Checked there on "The Invisible Disruption", which has one note and six images: the live footer script is identical to the file; the note is marked and linked both ways and the unnumbered small print at its top is untouched; from a cold load, a click on the number lands the note 96px from the top and it stays there while five images load above it; the way back lands the number 35vh down; the browser's Back button returns to the note. The essay itself was checked in a local copy of the post template: 25 notes, 25 numbers, 25 links back.
+
 ## Where to change things later
 
 Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting the file contents between the `<style>` or `<script>` tags.
@@ -930,6 +974,7 @@ Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting
 | Section heights and element positions | Each section's block in the CSS. Values are in `vw`, where 1vw is 14.4px on the 1440px design |
 | Where reveals trigger | The two `rootMargin` values in `start()` in the script |
 | Phone layout | The `@media (max-width: 767px)` block. It matches Webflow's mobile landscape breakpoint |
+| Footnote size, colour, rule and landing position | `.post-body p.fn`, `.fn-first` and `.post-body sup a` at the end of the CSS |
 
 ## Things to know
 

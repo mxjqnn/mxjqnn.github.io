@@ -633,12 +633,19 @@ if (journal) {
   var jrows = sortedRows(journal), PAGE = 10, jpage = 1, jcat = 'All', jq = '';
   /* /insights?cat=Ideas opens with that category selected (the post page's category tag links here) */
   var want = (location.search.match(/[?&]cat=([^&]*)/) || [])[1];
+  /* A category with no posts at all has no button: the filter offers only what can be found. It is counted once, on load,
+     over every post (the featured one included), so a search that leaves a category empty does not take its button away.
+     "All" always stays. A link to a category with no button (/insights?cat=News while News is empty) opens on "All" */
+  var jbtns = $$('.jcat-btn', journal).filter(function (b) {
+    var c = (b.getAttribute('data-cat') || b.textContent.trim()).toLowerCase();
+    var has = c === 'all' || jrows.some(function (r) { return r.cat.toLowerCase() === c; });
+    if (!has) { b.style.display = 'none'; b.classList.remove('on'); }
+    return has;
+  });
   if (want) {
     want = decodeURIComponent(want.replace(/\+/g, ' '));
-    $$('.jcat-btn', journal).forEach(function (b) {
-      var on = (b.getAttribute('data-cat') || b.textContent.trim()) === want;
-      b.classList.toggle('on', on); if (on) jcat = want;
-    });
+    var wantBtn = jbtns.filter(function (b) { return (b.getAttribute('data-cat') || b.textContent.trim()) === want; })[0];
+    if (wantBtn) { jbtns.forEach(function (b) { b.classList.toggle('on', b === wantBtn); }); jcat = want; }
   }
   var feat = null;
   for (var fi = 0; fi < jrows.length; fi++) { if (jrows[fi].featured) { feat = jrows[fi]; break; } }
@@ -666,11 +673,11 @@ if (journal) {
     if (more) more.classList.toggle('gone', list.length <= jpage * PAGE);
     if (empty) empty.classList.toggle('show', !list.length);
   };
-  $$('.jcat-btn', journal).forEach(function (b) {
+  jbtns.forEach(function (b) {
     b.addEventListener('click', function (e) {
       e.preventDefault();
       jcat = b.getAttribute('data-cat') || b.textContent.trim(); jpage = 1;
-      $$('.jcat-btn', journal).forEach(function (o) { o.classList.toggle('on', o === b); });
+      jbtns.forEach(function (o) { o.classList.toggle('on', o === b); });
       apply();
     });
   });

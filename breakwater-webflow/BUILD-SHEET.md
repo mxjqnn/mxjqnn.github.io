@@ -959,6 +959,17 @@ Later on 8 December Max renamed the option in the CMS and published Roy Bahat's 
 
 The third styles embed and the footer code were replaced (`tools/styles-c.min.css`, `tools/footer.min.js`) and the site published to staging. Checked there on "The Invisible Disruption", which has one note and six images: the live footer script is identical to the file; the note is marked and linked both ways and the unnumbered small print at its top is untouched; from a cold load, a click on the number lands the note 96px from the top and it stays there while five images load above it; the way back lands the number 35vh down; the browser's Back button returns to the note. The essay itself was checked in a local copy of the post template: 25 notes, 25 numbers, 25 links back.
 
+## Our Insights: a category with no posts has no filter button (8 December 2026)
+
+The filter row on Our Insights is four static links (All, News, In the Media, Ideas). News has no posts, so its button led to an empty list. The rule is now general: **a category button shows only if at least one published post has that category.**
+
+- The site script (`breakwater.js`, the Journal section) counts once, on load, over every post in the list, the featured one included, comparing names without regard to capitals. A button whose category has none is set to `display: none` and takes no part in the filter. "All" always stays.
+- It is not recounted afterwards, so a search that leaves a category with nothing to show does not remove its button; the "no posts" message appears as before.
+- A link to a category with no button (`/insights?cat=News` while News is empty) opens on "All" with every post listed. Before, such a link, or one to a name that matches no button, left no button highlighted.
+- Nothing to do when a category fills up or empties: publish or unpublish the post and the button follows on the next page load. A new category still needs its own link added to the filter row in the Designer (class `jcat-btn wipe`, attribute `data-cat` set to the option's name).
+
+The footer code was replaced with the regenerated `tools/footer.min.js` and the site published to staging. Checked there (three Ideas posts, three In the Media, no News): the row reads All, In the Media, Ideas on desktop and phone; a search with no results leaves the three buttons in place and shows the message; `?cat=News` opens on All with six rows, `?cat=In%20the%20Media` opens on that button with three; the live script is identical to the file. On the reference page, with one post moved to News, the News button stays.
+
 ## Where to change things later
 
 Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting the file contents between the `<style>` or `<script>` tags.

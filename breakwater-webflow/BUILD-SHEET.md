@@ -885,6 +885,36 @@ The draft post "Launch Essay" held a 1600 x 483 strip of five portraits. Post im
 
 Max supplied a full-resolution stage photo (`2024_Wired_TheBigInterview_MainStage_80353.webp`, 3668 x 5502), which replaces the tight 800 px crop and its drawn-on jacket. It went through `tools/portraits-nofill.py` with no tweaks, so it follows the same rule as the other fellows and advisors: 1080 x 1350, head 0.45 of the width, eye line 0.43 down, centred on the face, nothing added. The source is scaled down for once (0.67x), so it is sharp on retina screens; 137 KB. It is `assets/people/person-mike-kubzansky.webp` here and the site asset `person-mike-kubzansky-v3.webp`, set as his Photo in the People collection and published. Checked on staging: the card and the pop-up. The earlier site asset `person-mike-kubzansky-v2.webp` was deleted from the asset panel the same day, at Max's request, and `tools/portrait-mike-kubzansky.py` (the painted version of 27 November) is kept only as a record.
 
+## Breakwater's edits of 7 December: six advisors, Kyla Scanlon, staff photos, "In the Media" (8 December 2026)
+
+From "Final website feedback" (12/07/26 edits) and the folder "Dec 7 add - Fellows_Advisors_Staff".
+
+**Six new advisors** in the People collection, each with the bio from the document and a photo: Anna Stansbury, Chris Hyams, David Autor, David Deming, Meghan Sullivan and Sayash Kapoor. The bios are the document's text, one `<p>` per paragraph (David Autor's has two), straight quotes made curly, and the links the document carried kept as links opening in a new tab (three in David Deming's, two in Meghan Sullivan's, seven in Sayash Kapoor's; `.modal-bio a` already underlines them). One correction: the document spells Sayash Kapoor's first name "Sayesh" once; it is "Sayash" on the site. David Autor's sentence "selected as one of two researchers across all scientific fields a NOMIS Distinguished Scientist" is as supplied.
+
+**Advisor order** stays alphabetical by first name, so every advisor's Order number moved: Anna Stansbury 1, Chris Hyams 2, David Autor 3, David Deming 4, Don Gips 5, Elizabeth Wilkins 6, Ganesh Sitaraman 7, Meghan Sullivan 8, Michael Toscano 9, Mike Kubzansky 10, Oren Cass 11, Roy Bahat 12, Sam Hammond 13, Sayash Kapoor 14. Roy Bahat's entry was already a draft when these edits began (set in the CMS on the evening of 7 December), so thirteen advisors show; his card is still in `who-we-are.html`.
+
+**Kyla Scanlon** (fellow) has her bio (the book title in italics) and photo. **Rachel Lipson** (senior fellow) has a photo too: it was in the folder though the document does not list it.
+
+**Staff photos** for Eilis Klein, Becky Lee and Marie Revers.
+
+**Portraits.** Fellows and advisors went through `tools/portraits-nofill.py` as usual (1080 wide, head 0.45 of the width, eye line 0.43, nothing added; the card shows the top square). Files shorter than 1350: David Autor 1080 x 1080, Meghan Sullivan 1080 x 1103, Kyla Scanlon 1080 x 1218. Enlargement from the supplied files: David Autor 3.8x (the source is 284 px wide, so he is soft, most of all in the pop-up), Sayash Kapoor 2.7x, Anna Stansbury 2.7x, David Deming 2.5x, Meghan Sullivan 1.8x, Rachel Lipson 1.3x, Kyla Scanlon 1.3x; Chris Hyams is scaled down. `DavidDeming.png` has one fully transparent column at its right edge, cropped off before cutting.
+
+The three team portraits went through `tools/portraits.py 0.315` (1080 x 1350, the card shows the middle 1.78:1 band, the pop-up the middle 0.64-wide column at full height), which was extended for supplied headshots: a slug falls back to the file's base name; the source is read from `src/` in the work folder when it is there; `"side": 1` pads a small overrun at the side with the edge's colour; `"fill": "mirror"` builds the area above a photo from the backdrop alone when hair reaches the photo's top edge (the person is removed with the mask from `tools/person-matte.swift`, the gap filled from the backdrop either side, then mirrored upward and blurred). Tweaks used: `{"becky-lee":{"dy":-0.15,"dx":-0.01,"N":50},"eilis-klein":{"dy":-0.15,"side":1,"N":120},"marie-revers":{"dy":-0.185,"fill":"mirror"}}`. What is added, and seen only in the pop-up: plain backdrop above Becky Lee (top 25% of the file) and Eilis Klein (top 18%, plus 51 px of white at the left), soft foliage above Marie Revers (top 26%; her source is 468 x 393, enlarged 2.55x). On the cards nothing added shows; Marie Revers's hair touches the card's top edge.
+
+The eleven files are `assets/people/person-<slug>.webp` (WebP, quality 82) and site assets of the same names; each is set as the person's Photo with the name as alt text.
+
+**"Press & Media" becomes "In the Media"** ("to better reflect articles authored by the team and published in external outlets like NYT and CNN"). Three places changed:
+
+1. The Insights filter button: text and `data-cat` are "In the Media".
+2. The Our Work section label (`.press-label`).
+3. The site script. Near the top, before anything reads a category, it retitles any `.jcat` or `.post-cat-text` whose text is "Press & Media" (any capitalisation) to "In the Media"; and the Our Work section now keeps posts whose category matches `/in the media|press/i`. So row tags, the filter, a post's tag and its link back to the filter, the Read more rows and the Our Work cards all say and follow "In the Media" already, and keep working once the CMS option itself is renamed.
+
+**Left for Max:** rename the option in the CMS (Posts collection > settings > Category > "Press & Media" to "In the Media"); the connector can only change a field's name and help text, not its options. Until then the Editor's category list and the post page's structured data (read before the script runs) still say "Press & Media".
+
+The footer code was replaced with the regenerated `tools/footer.min.js`, now written by `tools/minify-js.py` (block comments, indentation and blank lines stripped from `breakwater.js`; it reproduced the previous file byte for byte before the change). Staging's footer script was compared with the file after publishing: identical.
+
+Checked on staging (8 December): Our People shows ten team, thirteen advisor and eleven fellow cards in order, every portrait loads, and the pop-ups for the eight new or changed people show the right photo, bio, links and italics; Insights filters to the three media posts from the button and from `/insights?cat=In%20the%20Media`; a media post's tag reads "In the Media" and links to that address; Our Work (`/work`) shows the label and the three cards.
+
 ## Where to change things later
 
 Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting the file contents between the `<style>` or `<script>` tags.

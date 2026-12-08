@@ -1010,6 +1010,17 @@ Open items are in LAUNCH-CHECKLIST.md.
 
 robots.txt was reviewed the same day and left alone: the live file names the sitemap and blocks nothing; staging's disallows everything.
 
+## Launch essay live; llms.txt live (8 December 2026)
+
+Max published the launch essay and uploaded `llms.txt` after the embargo lifted. Checked on the live site at 11:12 UTC:
+
+- **Essay** (`/posts/its-time-to-build-the-breakwater`): returns 200 with its own title, excerpt as description and canonical tag. In a browser at 1440 and 390 px: Ideas tag, 8th December 2026, Molly Kinder; the portraits image loads (2400 px file); 25 notes, 25 numbers and 25 ways back, none broken; a click on the first number lands the note 96 px from the top; no sideways overflow.
+- **Our Insights**: the essay is marked Featured, so it fills the Featured card above the filter; the six earlier posts follow; the filter reads All, In the Media, Ideas.
+- **llms.txt**: served as plain text at `/llms.txt`, byte for byte the file in this folder.
+- **Sitemap**: still the thirteen addresses from before the essay. A CMS item publish does not rebuild it; a publish of the site to the live domain does.
+
+The essay's working files in `assets/posts/` are still not in the repo; Max edited the post in the CMS after they were made, so the CMS item is the essay's source, not those files.
+
 ## Where to change things later
 
 Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting the file contents between the `<style>` or `<script>` tags.

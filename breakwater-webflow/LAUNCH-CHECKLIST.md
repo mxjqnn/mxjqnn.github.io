@@ -1,10 +1,12 @@
 # Breakwater: launch checklist
 
-Written 19 October 2026 from a pass over staging (behind the site password) with Lighthouse 12 and a page-by-page crawl. Re-checked on 4 November 2026 against staging, the Webflow page settings and the build sheet, and kept up to date since (last on 2 December 2026): ticked items are done, and each open item says what is still missing. Tick things off here as they are done.
+Written 19 October 2026 from a pass over staging (behind the site password) with Lighthouse 12 and a page-by-page crawl. Re-checked on 4 November 2026 against staging, the Webflow page settings and the build sheet, and kept up to date since (last on 8 December 2026): ticked items are done, and each open item says what is still missing. Tick things off here as they are done.
 
-## Speed checks while the password is on
+**Live since 8 December 2026.** Max switched the site password off and published to the custom domain at 09:50 UTC (4:50 a.m. Eastern). The site answers at **https://breakwaterinitiative.org**; `www` and plain `http` redirect to it. Checked minutes later: all thirteen pages in the sitemap return 200 with the current script and styles, missing addresses return the 404 page, no page mentions the staging address, and the certificate is valid to 7 March 2027. Staging (`breakwater-initiative-website.webflow.io`) is open as well, since the password is one setting for every domain, and its robots.txt keeps search engines out. What is still open is marked below; the short list is the launch essay (a draft), the Home page title's missing apostrophe, a canonical tag, analytics and Search Console, and a test of the two forms from the live address.
 
-Google PageSpeed Insights cannot get past the password page (staging returns 401 to it), so there are three ways to measure:
+## Speed checks
+
+The password is off since 8 December, so Google PageSpeed Insights now works on the live address (https://pagespeed.web.dev) and Lighthouse needs no cookie. The 8 December numbers on the live domain are in section 5. Until then the password page stopped PageSpeed Insights (staging returned 401 to it), and these were the three ways to measure:
 
 1. **Lighthouse in Chrome DevTools** (day to day). Open staging in Chrome, enter the password once, then DevTools > Lighthouse > Analyze. It uses your logged-in session. Test in an incognito window so extensions do not skew it, and run both Mobile and Desktop.
 2. **Lighthouse from the terminal** (what the numbers below come from). `tools/cdp.py` can hand over the gate cookie; the command is `npx lighthouse@12 <url> --extra-headers='{"Cookie":"wf_auth=..."}'`. Ask Claude to rerun it after changes.
@@ -22,7 +24,7 @@ Baseline on 19 October (home page):
 | Accessibility / Best practices | 100 / 100 | 100 / 100 |
 | SEO | 58 | 58 |
 
-The SEO score is low only because of the password (not crawlable) and missing meta descriptions; both are on the list below.
+The SEO score was low only because of the password (not crawlable) and missing meta descriptions; both are dealt with.
 
 ## How to use this list
 
@@ -31,7 +33,7 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 ## 1. Content and copy (B, with D for entry)
 
 - [x] Placeholder copy replaced. *The 4 November crawl finds no "placeholder" text on any page; the final copy went in on 2 and 3 November.*
-- [ ] Launch essay published. *The final text went into the draft post on 8 December from the Substack preview (title, slug, excerpt, author, date, body with 25 footnotes; see BUILD-SHEET.md). It is still a draft and not on staging or anywhere public: the essay is embargoed until 6:00 a.m. Eastern on 8 December. To publish: open the item in the CMS, check it, and publish it (or set it to "Ready" and publish the site). Open before then: one article title in the body had a placeholder link in the source and is plain text until Breakwater send the address; no featured image is set (Ideas posts do not use one); the closing quote is set as text, where Substack shows a quote-card image. After the embargo, the working files in `assets/posts/` can be committed.*
+- [ ] Launch essay published. *The final text went into the draft post on 8 December from the Substack preview (title, slug, excerpt, author, date, body with 25 footnotes; see BUILD-SHEET.md). It is still a draft and not on the live site, staging or anywhere public (its address returns the 404 page on both): the essay is embargoed until 6:00 a.m. Eastern on 8 December. To publish: open the item in the CMS, check it, and publish it (or set it to "Ready" and publish the site). Open before then: one article title in the body had a placeholder link in the source and is plain text until Breakwater send the address; no featured image is set (Ideas posts do not use one); the closing quote is set as text, where Substack shows a quote-card image. After the embargo, the working files in `assets/posts/` can be committed.*
 - [ ] People collection complete. *The core team is ten people, the fellows eleven (five of them senior fellows) and the advisors fourteen (Roy Bahat's entry, a draft on the evening of 7 December, was published again by Max on 8 December; all fourteen show on staging). On 8 December the advisors' and fellows' roles became their affiliations, from Breakwater's Founding Advisors and Fellows sheet; David Autor is not on that sheet and still reads "Advisor", so his line is needed. The confirmed fellows and advisors went in on 26 November from Breakwater's bios sheet; Bharat Chandar's and Mike Kubzansky's photos followed on 27 November. Becky Lee and Marie Revers (team) and Kyla Scanlon (fellow) were added on 2 December without photos, Kyla also without a bio. On 8 December, from Breakwater's edits of 7 December: six advisors added with bios and photos (Anna Stansbury, Chris Hyams, David Autor, David Deming, Meghan Sullivan, Sayash Kapoor), Kyla Scanlon's bio and photo, and photos for Rachel Lipson, Eilis Klein, Becky Lee and Marie Revers, so everyone on the page now has a photo and a bio. Still open: anyone still marked TBC in the sheet, larger source photos where the supplied one was small (David Autor's is 284 px wide; Anna Stansbury, Sayash Kapoor, David Deming and Marie Revers are also enlarged more than 2x), and social links for fellows and advisors (none supplied). The core team's social links went in on 6 November.*
 - [x] Posts: launch set in place. *Six posts: three Ideas pieces by Molly Kinder, three Press & Media items (New York Times, CNN, Platformer). "Our policy agenda" is deleted, so nothing is Featured on Insights or pinned to Our Work; both slots hide themselves until a post is marked.*
 - [x] Featured and pinned posts: none at launch (decided 4 November). *Both slots stay hidden until a post is marked Featured or Pin to What we do.*
@@ -54,7 +56,7 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 - [ ] Reduced motion: System settings > Accessibility > Reduce motion, then every page is readable with the motion off.
 - [ ] Page transitions: crossfade with the nav held still in Chrome, Edge and Safari; plain loads in Firefox; back and forward buttons restore pages cleanly; arriving from a tile glides to the right group.
 - [ ] Images: nothing stretched, correct crops and focal points on phones, no missing images on CMS items. *A person with no photo now shows the grey placeholder. On 2 December the Home hero on phones was matched to Max's mock-ups (crop and headline position per photo), the figure in the Home policy-shop photo was raised, and the Our People hero photo was moved clear of the headline.*
-- [x] 404 page (27 November): the **Not found** component plus the header, Wave CTA and footer, placed on the 404 utility page in the Designer. *Checked on staging: missing URLs at the top level and under /posts, /people and /work all return status 404 with the new page; the working page is deleted and is not in the sitemap. The password page is still unstyled.*
+- [x] 404 page (27 November): the **Not found** component plus the header, Wave CTA and footer, placed on the 404 utility page in the Designer. *Checked on staging: missing URLs at the top level and under /posts, /people and /work all return status 404 with the new page; the working page is deleted and is not in the sitemap. The password page was never styled and is no longer shown: the password went off on 8 December.*
 - [x] Favicon and webclip: both uploaded in Site settings on 4 November (`favicon-dark.png`); staging serves them as the tab icon and the Apple touch icon.
 - [ ] Browser matrix: Safari (macOS, iOS), Chrome (macOS, Windows, Android), Firefox, Edge; iPad both orientations.
 
@@ -71,19 +73,21 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 
 ## 4. SEO (D, some C)
 
-- [x] Page titles: every page has one. *Home is "Breakwater Initiative"; the post template's title is bound to the post's Title (4 November).*
+- [x] Page titles: every page has one. *The post template's title is bound to the post's Title (4 November).*
+- [ ] Home page title: add the apostrophe. *The live title, and the title used for sharing, read "Breakwater Initiative - Tackling AIs Threat to Work"; it should be "AI's". Page settings > Home > SEO title and Open Graph title, then publish. The description already has it.*
 - [x] Meta descriptions: every page has one. *Home, Our Work, Our People, Our Insights and Join Us were written from each page's own copy on 4 November; Privacy policy and Accessibility had theirs; posts take the Excerpt.*
 - [x] Collection templates: the People, Big Questions and FAQs templates all return 404 on staging (none of their item pages is reachable), and each carries a noindex tag in its page head code as a safeguard (4 November); Webflow will not draft a template through the API. *The Authors collection and its template were deleted on 27 November.*
-- [x] Open Graph: every page, including posts, shares the Breakwater logo card (`assets/og-breakwater.png`, 1200 x 630) and copies its title and description from the SEO fields (4 November). *Test with the LinkedIn Post Inspector and X card validator after launch.*
+- [x] Open Graph: every page, including posts, shares the Breakwater logo card (`assets/og-breakwater.png`, 1200 x 630) and copies its title and description from the SEO fields (4 November). *Live pages carry the card, title and description (checked on Home, 8 December). Still to do: the LinkedIn Post Inspector and X card validator on the live address.*
 - [x] Crawlable internal links: the Insights rows, the post page's Read more rows, the press cards and the agenda card now link to the current post in the published HTML (set to Collection page > Current Post in the Designer, 4 November). *The Featured card on Insights is static and stays `#` until the script fills it.*
 - [x] No remaining `#` links (2 December crawl of the seven pages and six posts): the footer's were the last. *What is left is `#` by design, as the script handles it: the menu button and its close button, the filter buttons, Load more, the approach tabs, the Featured card on Insights until a post is marked, and the hidden per-person link slots that stay empty for people without that network. They could become buttons.*
 - [x] Heading structure sensible on every page; no empty headings. *Checked 4 November.*
 - [x] Alt text: no image on any page is missing an alt attribute. *The press and post images carry alt text from the CMS; decorative images are marked empty.*
-- [x] Sitemap: Auto-generate sitemap is on (4 November); `/sitemap.xml` lists the seven static pages and the six posts. *robots.txt disallows everything, which is right while the password is on; at launch, "Disable Webflow subdomain indexing" on so the webflow.io copy is never indexed, and confirm robots.txt allows the live domain.*
-- [ ] Canonical domain: no custom domain is connected yet. *Choose `www` or bare, redirect the other, SSL on.*
-- [x] Structured data (2 December): Home carries Organization (name, address, logo, description, the three social profiles) and WebSite (the site's name); every post carries Article (headline, excerpt, date, author, category, first image if it has one). *Built by a short script on each page from the page's own content and address, so nothing needs editing at launch or for a new post. Checked on staging for Home and all six posts; run Google's Rich Results test on the live URL at launch (it cannot get past the staging password).*
+- [x] Sitemap: Auto-generate sitemap is on (4 November); `/sitemap.xml` lists the seven static pages and the six posts. *Live on 8 December: `https://breakwaterinitiative.org/sitemap.xml` lists the same thirteen addresses on the live domain, and the live robots.txt blocks nothing and names the sitemap. Staging's robots.txt disallows everything, so the webflow.io copy stays out of search engines.*
+- [x] Canonical domain (8 December): `breakwaterinitiative.org` without `www` is the default. *`www` and `http` both answer with a permanent redirect to `https://breakwaterinitiative.org`, and SSL is on.*
+- [ ] Canonical tag: no page carries one. *Site settings > SEO > Global canonical tag URL, set to `https://breakwaterinitiative.org`, then publish. It tells search engines which address is the original if a page is ever reached through staging or with tracking parameters. Low risk while staging is blocked by its robots.txt, but worth the one field.*
+- [x] Structured data (2 December): Home carries Organization (name, address, logo, description, the three social profiles) and WebSite (the site's name); every post carries Article (headline, excerpt, date, author, category, first image if it has one). *Built by a short script on each page from the page's own content and address, so nothing needs editing at launch or for a new post. Checked on staging for Home and all six posts; the live Home page and posts carry it (8 December). Still to do: Google's Rich Results test on the live address.*
 - [x] Post slugs final. *The three press posts were renamed to the outlet names on 4 November (`new-york-times`, `cnn`, `platformer`); the Ideas slugs are the titles.*
-- [ ] After launch: Google Search Console and Bing Webmaster verified, sitemap submitted, live URL inspected and indexed.
+- [ ] After launch: Google Search Console and Bing Webmaster verified, sitemap submitted, live URL inspected and indexed. *The domain's DNS already has a Google verification record, so the Search Console property may only need the sitemap submitting.*
 
 ## 5. Performance (D, some C)
 
@@ -142,13 +146,25 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 
   *The SEO score is only "page is blocked from indexing" (robots.txt while the password is on) and will clear at launch. The spread between runs is the staging server's time to first byte, which swung from 0.5 s to 2.9 s between runs (Our People desktop's 62 is a 2.9 s wait); the live domain, without the password gate, should be steadier. Home mobile is held back by the hero intro, which stays. The post page's 96 is the YouTube embed's third-party cookies. What is left is the people portraits, which Lighthouse counts as oversized on a 1x screen but which a retina phone needs at 1080 px.*
 - [x] Total page weight on Our People with the fellows' and advisors' photos in (26 November): about 1.45 MB, of which 1.2 MB is images (the hero plus 22 portraits; three people still have no photo). *Portraits below the fold load lazily, so a visitor who does not scroll downloads far less. On 30 November the fellows' and advisors' photos were re-cut with no background added and are taller files, 1.3 MB for the seventeen against 0.8 MB, so the page is about 0.5 MB heavier; Lighthouse on 2 December measured 2.0 MB on its phone test and 1.4 MB on desktop.*
+- [x] Lighthouse on the live domain, 8 December (Lighthouse 12 from the terminal, one run per page, minutes after the site went public):
+
+  | 8 December, live | Home | Our Work | Our People | Join Us | Post (CNN) |
+  |---|---|---|---|---|---|
+  | Performance, mobile | 77 | 90 | 87 | 84 | 58 |
+  | Performance, desktop | 92 | 98 | 96 | 91 | 93 |
+  | LCP mobile | 5.7 s | 3.2 s | 3.4 s | 4.2 s | 8.2 s |
+  | Accessibility | 100 | 100 | 100 | 100 | 100 |
+  | Best practices | 100 | 100 | 100 | 100 | 96 |
+  | SEO | 100 | 100 | 100 | 100 | 100 |
+
+  *SEO is 100 on every page now that the password and the blocking robots.txt are gone (66 before). The live server answers in 50 to 170 ms, against 0.4 to 4 s on staging behind the password, and desktop scores are up on every page for it (Our People 96 against 86 to 87). Home mobile is where it has always been, held by the hero intro. The post's mobile 58 is a single slow run (first paint at 7.3 s), the same outlier that page has thrown on one run in two before; its desktop run is 93. Its 96 is still the YouTube player's cookies. Worth one more run, and a look in PageSpeed Insights, which now works on the live address.*
 
 ## 6. Forms, integrations and tracking (B decides, D sets)
 
-- [x] Contact form: notification recipients set in Site settings > Forms (4 November). *Still to do at launch: a test submission from the live domain lands in the inbox.*
+- [x] Contact form: notification recipients set in Site settings > Forms (4 November). *Still to do now the site is live: one test submission of the contact form and one of the newsletter form from breakwaterinitiative.org, and check both arrive.*
 - [x] Newsletter form: no mailing tool connection needed (decided 27 November); sign-ups arrive as Webflow form submissions.
 - [x] Spam protection on the forms: not required (decided 27 November).
-- [ ] Analytics: nothing connected (no Google tag on the site, data collection off). *Add GA4 or Plausible via Site settings > Custom code. Hover prerendering is on, so wrap the snippet to wait for `document.prerendering` to become false; otherwise prerendered pages inflate visits. The privacy policy already describes Google Analytics cookies, so the two should match.*
+- [ ] Analytics: nothing connected (no Google tag on the site, data collection off; confirmed on the live pages, 8 December), so launch-day visits are not being counted. *Add GA4 or Plausible via Site settings > Custom code. Hover prerendering is on, so wrap the snippet to wait for `document.prerendering` to become false; otherwise prerendered pages inflate visits. The privacy policy already describes Google Analytics cookies, so the two should match.*
 - [ ] Search Console and analytics linked; conversion events for form submits if wanted.
 - [x] Cookie consent: not required (decided 27 November).
 - [x] Third-party embeds: the three press posts' YouTube and New York Times players checked (27 November).
@@ -178,23 +194,25 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 
 ## 9. Domain, DNS and hosting (D with B's registrar access)
 
-- [ ] Registrar access confirmed; who owns the domain and where the DNS is hosted. *No custom domain is connected to the site yet.*
-- [ ] Lower the DNS TTL to 300 seconds a day before launch so the switch propagates fast.
-- [ ] Note existing MX, SPF, DKIM and DMARC records and leave them untouched; email must keep working.
-- [ ] Add the custom domain in Webflow, set the A records (or CNAME for www) exactly as the panel shows, wait for the checks to pass, enable SSL.
-- [ ] Choose the default domain (www or bare) and confirm the redirect.
-- [ ] If the domain currently points elsewhere, plan the cut-over time and who is watching.
+- [x] Registrar access confirmed; who owns the domain and where the DNS is hosted. *The domain is connected (8 December); its DNS is hosted at Cloudflare.*
+- [x] Lower the DNS TTL to 300 seconds a day before launch so the switch propagates fast. *The records answer with 60 seconds (8 December).*
+- [x] Note existing MX, SPF, DKIM and DMARC records and leave them untouched; email must keep working. *All four are in place on 8 December: Google mail, an SPF record for Google, a Google DKIM key and a DMARC policy of quarantine.*
+- [x] Add the custom domain in Webflow, set the A records (or CNAME for www) exactly as the panel shows, wait for the checks to pass, enable SSL. *Both `breakwaterinitiative.org` and `www` are connected and published; the certificate was issued on 7 December and runs to 7 March 2027 (Webflow renews it).*
+- [x] Choose the default domain (www or bare) and confirm the redirect. *Bare; `www` redirects to it.*
+- [x] If the domain currently points elsewhere, plan the cut-over time and who is watching. *Cut over; the site went public at 09:50 UTC on 8 December.*
 
 ## 10. Launch day runbook
 
-1. Final content freeze and a last full read-through.
-2. Password off in Site settings > General.
-3. Confirm the custom domain and SSL are green; publish to the custom domain only (and staging if wanted).
-4. Crawl the live domain: every page returns 200, no `#` links, no staging URLs, no mixed content, forms submit.
-5. Run PageSpeed Insights, the Rich Results test and the LinkedIn and X share previews on the live URL.
-6. Verify Search Console on the live domain and submit the sitemap; check analytics is receiving.
-7. Put the DNS TTL back up a day later.
-8. Keep the staging site password on; it is the review copy from now on.
+Status on 8 December, after the site went public:
+
+1. Final content freeze and a last full read-through. *Max's call; the launch essay is still a draft.*
+2. Password off in Site settings > General. **Done, 09:50 UTC.**
+3. Confirm the custom domain and SSL are green; publish to the custom domain. **Done.** *Note for later changes: a publish from the connector goes to staging only; the live domain changes when the site is published to the custom domain, from the Designer or on request. CMS items go live everywhere as soon as they are published.*
+4. Crawl the live domain: every page returns 200, no `#` links, no staging URLs, no mixed content, forms submit. **Done except the forms:** thirteen pages return 200, missing addresses return the 404 page, no staging addresses or plain-http references in any page. *Open: one test submission of each form.*
+5. Run PageSpeed Insights, the Rich Results test and the LinkedIn and X share previews on the live URL. *Lighthouse run on the live domain (section 5). Open: Rich Results test and the two share previews.*
+6. Verify Search Console on the live domain and submit the sitemap; check analytics is receiving. *Open; no analytics is connected.*
+7. Put the DNS TTL back up a day later. *Open; it is 60 seconds now.*
+8. Staging. *The password is one setting for all domains, so staging is open too. Its robots.txt disallows everything, so it will not be indexed, but anyone with the address can read it, including changes published there for review before they go live.*
 
 ## 11. After launch
 
@@ -205,7 +223,7 @@ Phases run roughly in order. Each line says who can do it: **C** the connector f
 
 ## 12. Handover pack
 
-- [ ] BUILD-SHEET.md and this checklist, with the staging URL and password held by Breakwater.
+- [ ] BUILD-SHEET.md and this checklist, with the live and staging addresses. *There is no site password any more.*
 - [ ] Logins: Webflow workspace, domain registrar, analytics, mailing tool, form inbox.
 - [ ] A short recorded walkthrough of editing a post, a person and a big question in the Editor.
 - [ ] Source files: the design, the font licence, the photo licences.

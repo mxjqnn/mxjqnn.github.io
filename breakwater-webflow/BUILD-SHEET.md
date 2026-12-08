@@ -497,6 +497,8 @@ The placeholder paragraph under each people group headline (Core team, Breakwate
 
 The staging site (`breakwater-initiative-website.webflow.io`) is behind Webflow's whole-site password (Site settings > General > Password protection). The password is not written down in this repo; ask Max. It covers every domain the site publishes to, so it must be switched off before the custom domain goes live. `tools/cdp.py` submits the gate itself when the `WF_PASS` environment variable holds the password.
 
+**Switched off on 8 December 2026**, when the site went live (see "Live on breakwaterinitiative.org" below). `tools/cdp.py` runs without `WF_PASS` now.
+
 ## People social links (19 October 2026)
 
 The People collection has three link fields: LinkedIn, Substack and X (Twitter). Each person card carries a hidden `.person-link` per network (`data-net` = linkedin, substack or x) bound to the matching field, and the pop-up has a `.modal-links` row with one `.modal-link` per network in that order. When a card opens, the script copies each URL across and hides any link whose field is empty; if all three are empty the row is hidden. Links open in a new tab.
@@ -985,6 +987,20 @@ Max sent Breakwater's "Founding Advisors and Fellows" sheet (13 advisors, 11 fel
 The pop-up needed nothing: the longest role runs to four bold lines above the bio.
 
 The third styles embed was replaced (`tools/styles-c.min.css`) and the site published to staging. Checked there at 1440, 1024, 820 and 390 px: in every row of every group the bars are the same height; the role's text column is 271 px at 1440, 181 px at 1024, 204 px at 820 (three across) and 143 px on a phone; the core team's bars are unchanged at 100 px; the pop-up was opened on the two longest roles. The reference page gives the same measurements.
+
+## Live on breakwaterinitiative.org (8 December 2026)
+
+Max switched the site password off and published to the custom domain at 09:50 UTC on 8 December. Checked from outside a few minutes later:
+
+- **Addresses.** `https://breakwaterinitiative.org` is the site. `www.breakwaterinitiative.org` and plain `http` answer with a permanent redirect to it. The certificate was issued on 7 December and runs to 7 March 2027.
+- **Pages.** The sitemap lists thirteen addresses (seven pages, six posts), all on the live domain, and every one returns 200. A missing address, a person's item address and the draft essay's address return the 404 page. Every page carries the current footer script (identical to `tools/footer.min.js`) and the current third styles embed, so the footnotes, the Insights filter rule and the People cards' long-role layout are all live. No page mentions the staging address or loads anything over plain http.
+- **Search engines.** The live robots.txt blocks nothing and names the sitemap. Staging's robots.txt disallows everything. No page carries a canonical tag (Site settings > SEO > Global canonical tag URL is empty).
+- **DNS.** Hosted at Cloudflare. A record to Webflow, `www` a CNAME to `cdn.webflow.com`, both at 60 seconds. Mail is untouched: Google MX, SPF, a Google DKIM key and DMARC (quarantine).
+- **Staging is open too.** The password is one setting for every domain. Anything published to staging for review is readable by anyone who has the address.
+
+**Publishing from now on.** A site publish from the connector, as used for every change in this sheet, goes to the webflow.io staging address only. The live domain keeps its last publish until the site is published to the custom domain (the Designer's Publish button with the custom domain ticked, or the connector when asked to). CMS items are different: publishing an item puts it on every domain at once.
+
+Found on the live site and not changed: the Home page's title reads "Tackling AIs Threat to Work", without the apostrophe (Page settings > Home > SEO title and Open Graph title). Open items are in LAUNCH-CHECKLIST.md.
 
 ## Where to change things later
 

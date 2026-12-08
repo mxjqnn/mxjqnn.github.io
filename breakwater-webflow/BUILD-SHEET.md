@@ -1004,6 +1004,12 @@ Max switched the site password off and published to the custom domain at 09:50 U
 
 Open items are in LAUNCH-CHECKLIST.md.
 
+## llms.txt and robots.txt (8 December 2026)
+
+`llms.txt` in this folder is a plain-text summary of the site for AI assistants, in the llmstxt.org layout: a title, a one-paragraph summary, the approach, the four big questions, the people, then link lists (Pages, Ideas, In the Media, Optional). Every sentence comes from the live site's copy and every link was checked. Max uploads it in Site settings > SEO and publishes; the connector cannot upload it. Nothing regenerates it: when a post is published, add a line under Ideas or In the Media (the launch essay is not in it, being a draft), and edit the names when people change.
+
+robots.txt was reviewed the same day and left alone: the live file names the sitemap and blocks nothing; staging's disallows everything.
+
 ## Where to change things later
 
 Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting the file contents between the `<style>` or `<script>` tags.

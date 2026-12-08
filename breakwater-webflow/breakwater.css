@@ -1432,3 +1432,12 @@ html:not(.bw-js) .mlink::after { content: none; }
   .pgrid .person-role { margin-bottom: 10px; }
   .pgrid .person-about { margin-top: auto; }
 }
+/* Our Insights rows, long titles (8 December 2026). A row title was kept on one line (.wipe sets nowrap), and the row's
+   first column could not shrink below it, so a title longer than the column pushed the date and author off the right edge
+   at every width, phones included. The first column may now shrink, and a row title wraps. The title stops 1.5em short of
+   the column so the hover arrow still sits beside its last line. The hover wipe covers the wrapped title as one block. */
+a.jrow { grid-template-columns: minmax(0, 1fr) auto; }
+.jrow .jrow-title { max-width: calc(100% - 1.5em); white-space: normal; }
+@media (max-width: 767px) {
+  a.jrow { grid-template-columns: minmax(0, 1fr); }
+}

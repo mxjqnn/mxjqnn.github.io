@@ -1021,6 +1021,21 @@ Max published the launch essay and uploaded `llms.txt` after the embargo lifted.
 
 The essay's working files in `assets/posts/` are still not in the repo; Max edited the post in the CMS after they were made, so the CMS item is the essay's source, not those files.
 
+## Our Insights: long row titles wrap (8 December 2026)
+
+A News post added on launch day, "The Breakwater Initiative Launches to Lead a Bolder Policy Response to AI's Disruption of Work", has a title longer than its row. Row titles were held on one line (`.wipe` sets `white-space: nowrap` for the hover wipe) and the row's first grid column was `1fr`, which cannot shrink below its content, so the title pushed the date and author off the right edge. The page's content was 1497 px wide at 1440, and it overflowed at every width down to phones (850 px at 390). The body hides horizontal overflow, so visitors saw the row cut off, not a scrollbar.
+
+**The fix** is three rules at the end of `breakwater.css`, so in the third styles embed:
+
+- `a.jrow { grid-template-columns: minmax(0, 1fr) auto; }`, and `minmax(0, 1fr)` alone at 767 px and below (the phone layout is one column), so the title column can shrink.
+- `.jrow .jrow-title { max-width: calc(100% - 1.5em); white-space: normal; }`: a row title wraps, and stops 1.5em short of the column so the hover arrow still sits beside its last line.
+
+A wrapped title's hover wipe covers the whole title block in yellow, both lines as one rectangle. Short titles are unchanged. The same rows on a post's "Read more" list take the fix too.
+
+**Checked** on staging and then on the live domain at 1440, 1280, 1024, 768 and 390 px: Insights, the launch essay, Home, Our People and Join Us are all exactly as wide as the screen; on Insights the meta's right edge sits on the gutter (1400 of 1440; 370 of 390). Our Work reports a wider scroll width on load only because its first photo starts off to the right before sliding in; nothing there is cut off and it was not touched.
+
+Published to staging and to both live domains; the site publish also rebuilt the sitemap, which now lists the News post (15 addresses). `llms.txt` in this folder has a News section with the post; the uploaded copy needs replacing in Site settings > SEO.
+
 ## Where to change things later
 
 Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting the file contents between the `<style>` or `<script>` tags.

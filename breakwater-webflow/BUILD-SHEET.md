@@ -1000,7 +1000,9 @@ Max switched the site password off and published to the custom domain at 09:50 U
 
 **Publishing from now on.** A site publish from the connector, as used for every change in this sheet, goes to the webflow.io staging address only. The live domain keeps its last publish until the site is published to the custom domain (the Designer's Publish button with the custom domain ticked, or the connector when asked to). CMS items are different: publishing an item puts it on every domain at once.
 
-Found on the live site and not changed: the Home page's title reads "Tackling AIs Threat to Work", without the apostrophe (Page settings > Home > SEO title and Open Graph title). Open items are in LAUNCH-CHECKLIST.md.
+**Home page title.** At launch it read "Tackling AIs Threat to Work". At Max's request the SEO title was corrected to "Breakwater Initiative - Tackling AI's Threat to Work" (the Open Graph and X titles copy it) and the site was published to both custom domains and staging at 10:09 UTC, the first live publish from the connector. No page had changed since Max's 09:50 publish, so nothing else went live with it. For two to three minutes after the publish some requests to the live domain timed out from the test machine; a full crawl at 10:13 returned 200 for all thirteen pages, and forty repeat requests to the pages that had timed out all answered.
+
+Open items are in LAUNCH-CHECKLIST.md.
 
 ## Where to change things later
 

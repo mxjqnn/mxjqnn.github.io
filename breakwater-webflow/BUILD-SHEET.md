@@ -970,6 +970,22 @@ The filter row on Our Insights is four static links (All, News, In the Media, Id
 
 The footer code was replaced with the regenerated `tools/footer.min.js` and the site published to staging. Checked there (three Ideas posts, three In the Media, no News): the row reads All, In the Media, Ideas on desktop and phone; a search with no results leaves the three buttons in place and shows the message; `?cat=News` opens on All with six rows, `?cat=In%20the%20Media` opens on that button with three; the live script is identical to the file. On the reference page, with one post moved to News, the News button stays.
 
+## Our People: advisors' and fellows' roles are their affiliations (8 December 2026)
+
+Max sent Breakwater's "Founding Advisors and Fellows" sheet (13 advisors, 11 fellows, one affiliation line each) and asked for those lines in the **Role** field in place of "Advisor", "Senior Fellow" and "Fellow".
+
+**CMS.** Role was rewritten on 23 People items (12 advisors, 11 fellows) and each was published. Meghan Sullivan's already carried the sheet's line. **David Autor is not on the sheet and still reads "Advisor".** The core team's roles are untouched. The text follows the sheet, with three house adjustments: curly apostrophes; hyphens the sheet's line breaks had split are restored ("early-stage", "Non-Resident"); book and paper titles are plain, because Role is a plain-text field and cannot carry italics. The words "Senior Fellow" and "Fellow" no longer appear on the fellows' cards; the group heading still says who is a fellow. The local reference page (`who-we-are.html`) carries the same 24 lines.
+
+**Cards.** Role shows under the name on the card and in bold under the name in the pop-up. A one-word role became a line of up to 170 characters, so the cards needed three changes (the last section of `breakwater.css`, third styles embed):
+
+- Every card fills the height of its row and the dark bar takes up the slack, so the bars in a row end level whatever the length of the text (all three groups, all widths).
+- In the four-across groups (advisors, fellows) the role takes the bar's full width and "About" sits on its own line at the bottom right. It used to sit beside the role, which reserved 72 px of the column for it and left the text 65 px wide on a tablet. The core team's cards, three across with short roles, keep "About" beside the role.
+- From 768 to 1023 px the four-across groups go three across (text column 188 to 264 px). At 1024 px and up they stay four across; on phones two across, as before, with "About" pinned to the bottom of the bar.
+
+The pop-up needed nothing: the longest role runs to four bold lines above the bio.
+
+The third styles embed was replaced (`tools/styles-c.min.css`) and the site published to staging. Checked there at 1440, 1024, 820 and 390 px: in every row of every group the bars are the same height; the role's text column is 271 px at 1440, 181 px at 1024, 204 px at 820 (three across) and 143 px on a phone; the core team's bars are unchanged at 100 px; the pop-up was opened on the two longest roles. The reference page gives the same measurements.
+
 ## Where to change things later
 
 Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting the file contents between the `<style>` or `<script>` tags.
@@ -986,6 +1002,8 @@ Edit `breakwater.css` or `breakwater.js`, then re-create the snippets by pasting
 | Where reveals trigger | The two `rootMargin` values in `start()` in the script |
 | Phone layout | The `@media (max-width: 767px)` block. It matches Webflow's mobile landscape breakpoint |
 | Footnote size, colour, rule and landing position | `.post-body p.fn`, `.fn-first` and `.post-body sup a` at the end of the CSS |
+| A person's role (the line under the name) | The Role field on the People item. Any length; the card and the pop-up make room |
+| Person cards: level bars, "About" position, three across on tablets | The `.pgrid` rules at the end of the CSS |
 
 ## Things to know
 

@@ -1409,3 +1409,26 @@ html:not(.bw-js) .mlink::after { content: none; }
 .post-body p.fn-first { margin-top: 3.2em; padding-top: 1.8em; border-top: 1px solid rgba(43, 41, 41, .2); }
 .post-body sup a { padding: .5em .3em; margin: -.5em -.3em; text-decoration: none; scroll-margin-top: 35vh; }
 .post-body sup a:hover { text-decoration: underline; }
+/* Our People cards, long roles (8 December 2026). Advisors and fellows now carry a full affiliation under the name where
+   they had one word, so cards in a row have different amounts of text. Every card fills its row's height and the dark bar
+   takes up the slack, so the bars in a row end level. In the four-across groups the role takes the bar's full width and
+   "About" sits on its own line at the bottom right (it used to sit beside the role, which cost the text 72 px of a narrow
+   column). From 768 to 1023 px those groups go three across. On phones "About" is pinned to the bottom of the bar.
+   The core team's cards (three across, short roles) keep their layout. */
+.pgrid .w-dyn-item { display: flex; }
+.pgrid .person { display: flex; flex-direction: column; width: 100%; }
+.pgrid .person-pic { flex: none; }
+.pgrid .person-bar { flex: 1 1 auto; }
+@media (min-width: 768px) {
+  .pgrid.cols-4 .person-bar { display: flex; flex-direction: column; align-items: flex-start; }
+  .pgrid.cols-4 .person-role { padding-right: 0; margin-bottom: 14px; }
+  .pgrid.cols-4 .person-about { position: relative; right: auto; bottom: auto; margin-top: auto; align-self: flex-end; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pgroup .pgrid.cols-4 .w-dyn-items, .pgroup .pgrid.cols-4 .pcards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .pgrid .person-bar { display: flex; flex-direction: column; align-items: flex-start; }
+  .pgrid .person-role { margin-bottom: 10px; }
+  .pgrid .person-about { margin-top: auto; }
+}
